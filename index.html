@@ -364,7 +364,7 @@ body.r3on{background:#8c1411}
 .tiras3 .llega:has(.va){z-index:3;position:relative}
 @media(min-width:1000px){.peli3:has(.va){scale:1.14}.favor3>.garab{top:34px!important}}
 .ver3 span{width:clamp(46px,3.600vw,72px)!important}
-.ver3{position:absolute;z-index:2;padding:0;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}.ver3 span{width:clamp(56px,9vw,78px);aspect-ratio:1;border-radius:50%;background:#fffffff0;display:grid;place-items:center;box-shadow:0 8px 24px #0006;transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .3s}.ver3 svg{width:38%;fill:#8c1411;margin-left:7%}.ver3.carga span{font:700 15px/1 var(--ser);color:#8c1411;animation:late3 .7s ease-in-out infinite alternate}@keyframes late3{to{transform:scale(.86);opacity:.7}}.ver3:active span{transform:scale(.92)}.ver3.va span{opacity:0;transform:scale(.8)}.ver3.va:hover span,.ver3.va:focus-visible span{opacity:.85;transform:none}
+.ver3{position:absolute;z-index:2;padding:0;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}.ver3 span{width:clamp(56px,9vw,78px);aspect-ratio:1;border-radius:50%;background:#fffffff0;display:grid;place-items:center;box-shadow:0 8px 24px #0006;transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .3s}.ver3 svg{width:38%;fill:#8c1411;margin-left:7%}.ver3 span{font:700 15px/1 var(--ser);color:#8c1411}.ver3.carga span{animation:late3 .7s ease-in-out infinite alternate}@keyframes late3{to{transform:scale(.86);opacity:.7}}.ver3:active span{transform:scale(.92)}.ver3.va span{opacity:0;transform:scale(.8)}.ver3.va:hover span,.ver3.va:focus-visible span{opacity:.85;transform:none}
 .leeme{position:absolute;right:max(3vw,10px);bottom:3vh;display:flex;align-items:center;gap:6px;padding:6px;font:700 19px/1.1 var(--ser)}
 .leeme i{display:block;width:92px;aspect-ratio:1000/1330;background:var(--hojas) 0 0/200% 100%;rotate:7deg;transition:rotate .3s}.leeme:hover i{rotate:-3deg}
 .leeme svg{width:58px}
@@ -859,12 +859,14 @@ const CG=(()=>{
   if(!p){p={r,prio,est:0,n:0,falta:0,van:0,tr:[],avisa:new Set(),gordo:/^(mp4|mov|webm)$/.test(ext(r))&&!/letra/.test(r),url:''};p.prom=new Promise(s=>p.si=s);P.set(r,p);
    if(!WEB||/^(blob|data|https?):/.test(r))listo(p,r);else cola.push(p)}
   else if(prio<p.prio){p.prio=prio;if(duermen.has(p))despierta(p)}
-  if(p.est<2&&prio<12)for(const q of bajan)if(q!==p&&q.gordo&&q.prio>prio+5){q.cede=true;q.ctl?.abort()}
+  if(p.est<2&&prio<12)for(const q of bajan)if(q!==p&&(q.gordo||prio<1&&ext(q.r)!=='js')&&q.prio>prio+5){q.cede=true;q.ctl?.abort()}
   if(p.est<2)mueve();return p};
  const despierta=p=>{clearTimeout(duermen.get(p));duermen.delete(p);cola.push(p);mueve()};
  const despiertaTodos=()=>[...duermen.keys()].forEach(despierta);
  let citado=false;const mueve=()=>{if(citado)return;citado=true;queueMicrotask(()=>{citado=false;cola.sort((a,b)=>a.prio-b.prio);
   for(let i=0;i<cola.length&&bajan.size<LUGARES;){const p=cola[i];
+   /* lo que ella acaba de tocar se queda con todo el internet */
+   if(p.prio>=1&&[...bajan].some(q=>q.prio<1))break;
    /* los videos pesan más: bajan de a uno y dejan pasar primero lo que se necesita antes */
    if(p.gordo&&([...bajan].some(q=>q.gordo||q.prio<p.prio))){i++;continue}
    cola.splice(i,1);baja(p)}})};
@@ -1140,7 +1142,7 @@ let turno4;const cine=[],TIRA={alta:['pelicula2.webp',2,[10.300,53.050],15.500,6
   if(v.getAttribute('src')){carga(v.readyState<3);return toca4()}const p=CG.pide(f.src,0);carga(true);if(p.est===2){v.src=p.url;return toca4()}
   /* todavía viene en camino: se ve cuánto falta y arranca solo, completo */
   v.play().catch(()=>{});v.pause();espera4=true;const av=x=>{if(espera4)b.firstChild.textContent=Math.round(x*100)+'%'};av(p.van/CG.peso(f.src));p.avisa.add(av);p.prom.then(u=>{if(!espera4)return;espera4=false;if(!u){carga(false);return pinta3()}v.src=u;toca4()})};
- for(const e of ['play','pause','ended'])v.addEventListener(e,pinta3);for(const e of ['playing','pause','error'])v.addEventListener(e,()=>espera4||carga(false));v.addEventListener('waiting',()=>carga(!v.paused));
+ for(const e of ['play','pause','ended'])v.addEventListener(e,pinta3);for(const e of ['playing','pause','error'])v.addEventListener(e,()=>espera4||carga(false));v.addEventListener('waiting',()=>espera4||carga(!v.paused));
  v.addEventListener('ended',()=>{if(sonaba)audio.play().catch(()=>{});v.currentTime=0});pinta3();tira.prepend(hueco(v,x));tira.append(b)})}
 const portadas=p=>cine.forEach((v,i)=>{if(v.dataset.portada)CG.pide(v.dataset.portada,p+i*.01).prom.then(u=>{if(u)v.poster=u})});
 audio.addEventListener('play',()=>{turno4?.();cine.forEach(v=>v.pause())});
