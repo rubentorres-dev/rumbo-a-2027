@@ -6,6 +6,7 @@
 <title>Un regalo para ti</title>
 <meta name="claude:search" content="Regalo romántico en forma de página web interactiva. Tulipanes, sobre rojo firmado, fotos y videos, carta, tocadiscos, túnel de fotos con la letra de la canción, playa en pixel art, recorrido bajo el mar con capítulos, botella y doce uvas, jardín de flores, galaxia con corazón y parejas de superhéroes, medidor de amor y regalos.">
 <meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-44 -40 88 76'%3E%3Cpath fill='%23e0305f' d='M0 32C-42 5-46-17-31-29-19-38-5-32 0-19 5-32 19-38 31-29 46-17 42 5 0 32Z'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#fbd3d8">
 <meta property="og:title" content="Tengo algo para ti">
 <meta property="og:description" content="Ábrelo cuando tengas un minuto.">
@@ -36,7 +37,7 @@ p{margin:0}svg{display:block;overflow:visible}
 #intro i b{animation:crece8 1s cubic-bezier(.17,.89,.32,1) var(--d) both}
 #intro .p0{animation:apaga8 .01s linear calc(var(--d) + .5s) both}#intro .p1{animation:prende8 .24s linear calc(var(--d) + .14s) both,apaga8 .01s linear calc(var(--d) + .95s) forwards}#intro .p2{animation:abre8 .6s cubic-bezier(.3,.5,.3,1) calc(var(--d) + .32s) both}
 @keyframes camara8{from{transform:scale(1.16) rotate(-9deg)}to{transform:none}}@keyframes respira8{from{transform:none}to{transform:scale(1.05) rotate(1.6deg)}}
-@keyframes crece8{from{transform:scale(.01)}to{transform:none}}@keyframes apaga8{from{visibility:visible}to{visibility:hidden}}@keyframes prende8{from{opacity:0}to{opacity:1}}@keyframes abre8{from{opacity:0;transform:scale(.84)}45%{opacity:1}to{opacity:1;transform:none}}
+@keyframes crece8{from{transform:scale(0)}to{transform:none}}@keyframes apaga8{from{visibility:visible}to{visibility:hidden}}@keyframes prende8{from{opacity:0}to{opacity:1}}@keyframes abre8{from{opacity:0;transform:scale(.84)}45%{opacity:1}to{opacity:1;transform:none}}
 #intro>svg{position:absolute;left:50%;bottom:9%;width:38px;margin-left:-19px;fill:#e0305f;opacity:0;filter:drop-shadow(0 0 7px #fff);animation:prende8 .5s .15s both,late8 .7s ease-in-out infinite alternate}#intro:not(.ya)>svg{bottom:calc(50% - 16px)}#intro.ya>svg{animation:prende9 .6s 5s both,late8 .8s ease-in-out infinite alternate}@keyframes prende9{from{opacity:0}to{opacity:1}}@keyframes late8{to{transform:scale(1.2)}}
 img.lq{background-size:cover;background-position:50% 50%;background-repeat:no-repeat}.capa.lq,.sobre3 img.lq,.pareja3.lq{background-size:100% 100%}img{color:transparent}img:not([src]):not(.lq){visibility:hidden}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
