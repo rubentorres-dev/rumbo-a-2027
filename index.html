@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Un regalo para ti</title>
+<meta name="claude:search" content="Regalo romántico en forma de página web interactiva. Tulipanes, sobre rojo firmado, fotos y videos, carta, tocadiscos, túnel de fotos con la letra de la canción, playa en pixel art, recorrido bajo el mar con capítulos, botella y doce uvas, jardín de flores, galaxia con corazón y parejas de superhéroes, medidor de amor y regalos.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#fbd3d8">
+<meta property="og:title" content="Tengo algo para ti">
+<meta property="og:description" content="Ábrelo cuando tengas un minuto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Delius&family=DynaPuff:wght@500;700&family=Mea+Culpa&family=Meow+Script&family=Patrick+Hand&family=Style+Script&family=Tinos:wght@400;700&display=swap">
+<style>
+:root{--rosa:#fbd3d8;--claro:#fdeaec;--vino:#5d0d2c;--fram:#bf1f50;--cielo:#a5d8ef;--crema:#fff6ea;--rojo:#c71f33;
+--tit:"DynaPuff","Comic Sans MS",system-ui,sans-serif;--txt:"Delius","Comic Sans MS",system-ui,sans-serif;--mano:"Meow Script","Segoe Script",cursive}
+*{box-sizing:border-box;min-width:0}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100%;color-scheme:light;color:var(--vino);font:17px/1.5 var(--txt);overflow-x:clip;
+background:radial-gradient(60vmax 40vmax at 12% 18%,#fde9ea 0,#fde9ea00 70%),radial-gradient(50vmax 44vmax at 88% 30%,#f9bfc8 0,#f9bfc800 70%),radial-gradient(60vmax 40vmax at 60% 96%,#fde6e4 0,#fde6e400 70%),var(--rosa);background-attachment:fixed}
+h1,h2{font:700 clamp(30px,5.4vw,50px)/1.08 var(--tit);color:var(--fram);margin:0;text-wrap:balance;outline:0}
+p{margin:0}svg{display:block;overflow:visible}
+.esc{display:none;position:relative;min-height:100vh;min-height:100dvh;padding:clamp(20px,3.4vh,40px) max(16px,4vw);overflow:hidden}
+.esc.on{animation:entra .6s ease-out}
+.btn{font:700 17px/1 var(--tit);color:var(--fram);background:var(--crema);border:2px solid #efb3bd;border-radius:99px;min-height:50px;padding:0 26px;cursor:pointer;box-shadow:0 4px 0 #efb3bd;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #efb3bd}
+.btn.lleno{background:var(--fram);color:#fff;border-color:var(--fram);box-shadow:0 4px 0 #86092a}
+:focus-visible:not([tabindex='-1']){outline:3px solid #2a7fa8;outline-offset:3px}
+.vuela{position:fixed;width:26px;height:26px;pointer-events:none;z-index:9}
+@keyframes entra{from{opacity:0;transform:translateY(12px)}}
+@keyframes brota{from{opacity:0;transform:scale(.6)}}
+@keyframes flota{50%{transform:translateY(-10px)}}
+[tabindex='-1']{outline:0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="r3on">
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   LO ÚNICO QUE TIENES QUE CAMBIAR ESTÁ AQUÍ
+   ═══════════════════════════════════════════════════════════════ */
+const REGALO = {
+  nombre: "mi amor",          // cómo le dices a ella
+  firma:  "Rubén",            // cómo firmas la carta
+
+  /* ─── PRIMERA PARTE: sobre, portada, recuerdos, carta, caja y disco ───
+     Donde dice "" puedes poner la ruta de tu foto, por ejemplo "fotos/playa.jpg".
+     Con "" se ve una imagen de muestra. También acepta videos .mp4 sin sonido. */
+  apertura: {
+    introFlores: true,         // tulipanes que llenan la pantalla al entrar (false para quitarlos)
+
+    correo: "Te llegó una carta",
+    toca:   "Toca el sello para abrirla",
+    fondoSobre: "",            // foto detrás del sobre (horizontal)
+
+    titulo: ["Rumbo a", "2027", "con mi 2025"],   // título de la portada, en tres líneas
+    cierre: ["Rumbo a 2027", "con esa personita", "que conocí de casualidad", "un 2025"],   // título de la última pantalla
+    numero: "",                // opcional, por ejemplo "6.º"
+    fondoPortada: "",          // foto de los dos detrás del título
+    fondoCierre: "",           // foto de los dos en el cierre
+
+    tarjeta: {
+      titulo: "Rumbo a 2027 con mi 2025",
+      texto: "El tiempo contigo se pasa volando. Cuando miro atrás no veo fechas: veo tu risa, nuestras charlas sin tema y esos ratos tranquilos que nadie más notaría. Esos son mis favoritos, porque estabas tú.",
+      fotos: ["", ""]          // verticales
+    },
+
+    polaroids: {
+      titulo: "Nuestro tiempo juntos",
+      // ancha: true es para fotos horizontales. centro dice qué parte de la foto se ve.
+      fotos: [
+        { src: "fotos/05.webp", pie: "2026", centro: "50% 38%" },
+        { src: "fotos/08.webp", pie: "2026", centro: "50% 78%" },
+        { src: "fotos/10.webp", pie: "2026", ancha: true },
+        { src: "fotos/07.webp", pie: "2026", centro: "50% 38%" },
+        { src: "fotos/06.webp", pie: "2026", centro: "50% 48%" },
+        { src: "fotos/04.webp", pie: "2026", ancha: true },
+        { src: "fotos/03.webp", pie: "2026", centro: "50% 60%" },
+        { src: "fotos/11.webp", pie: "2026", centro: "40% 45%" },
+        { src: "fotos/09.webp", pie: "2026", ancha: true },
+        { src: "fotos/02.webp", pie: "2026", centro: "50% 78%" },
+        { src: "fotos/01.webp", pie: "2026", centro: "50% 62%" }
+      ]
+    },
+
+    favorita: {
+      titulo: "Mi persona favorita", pie: "¡Te amo 3 millones!",
+      // Videos con sonido. forma: "media" es para videos 3:4 y "ancha" para horizontales; sin forma es vertical.
+      // Los verticales y los medianos van de a dos por tira; los horizontales van solos.
+      videos: [
+        { src: "videos/1.mp4", portada: "videos/1.webp" },
+        { src: "videos/2.mp4", portada: "videos/2.webp" },
+        { src: "videos/3.mp4", portada: "videos/3.webp" },
+        { src: "videos/4.mp4", portada: "videos/4.webp" },
+        { src: "videos/5.mp4", portada: "videos/5.webp" },
+        { src: "videos/6.mp4", portada: "videos/6.webp" },
+        { src: "videos/7.mp4", portada: "videos/7.webp", forma: "media" },
+        { src: "videos/8.mp4", portada: "videos/8.webp", forma: "media" },
+        { src: "videos/9.mp4", portada: "videos/9.webp", forma: "ancha" },
+        { src: "videos/10.mp4", portada: "videos/10.webp", forma: "ancha" }
+      ]
+    },
+
+    carta: {
+      titulo: "Rumbo a 2027 con mi 2025",
+      foto: "", pie: "",
+      texto: [
+        "Hola, mi amor:",
+        "Hay cosas que me da pena decirte de frente, así que te las escribo. Me fijo en todo lo que haces por mí, hasta en lo que crees que nadie nota.",
+        "No somos perfectos, y está bien. Vamos aprendiendo juntos, y para mí eso vale más que cualquier otra cosa.",
+        "Haces mis días más bonitos, y los problemas pesan menos cuando estás ahí.",
+        "Ojalá sigamos creciendo, cuidándonos y llenando esta caja de recuerdos."
+      ]
+    },
+
+    caja: ["", "", "", ""],    // las cuatro fotos de la caja metálica
+
+    disco: {
+      titulo: "Esta canción me recuerda a ti",
+      foto: "",                // foto redonda en el centro del vinilo
+      invita: ["Dale play, mi amor", "esta la escogí pensando en ti"],   // frase que invita a tocar
+      video: "videos/letra.mp4",   // video con la letra: se ve en esta pantalla y en el centro del túnel
+      segundos: 10             // cuánto se ve ese video antes de entrar al túnel de fotos
+    }
+    // Las 31 fotos del túnel salen de tu video y van dentro de fotos/tunel.js
+  },
+
+  // Sobrecito con alas de la pantalla "¿Cuánto me amas?": al tocarlo vuela y deja este mensaje
+  sobrecito: ["Te amo", "3 millones"],
+
+  // Foto de la pantalla "Tu ramo". Si la dejas vacía vuelve el ramo dibujado
+  fotoRamo: "fotos/ella.webp",
+
+  // Lo que va escrito en el sobre
+  sobreFirma: ["Con mucho amor,", "Rubén Torres"],
+
+  // Notas alrededor del ramo (seis, cortas)
+  notas: [
+    "Contigo todo florece",
+    "Te elijo todos los días",
+    "Eres mi lugar favorito",
+    "Tu risa me arregla el día",
+    "Hasta lo simple es bonito contigo",
+    "Siempre vas a ser tú"
+  ],
+
+  // Fotos: guárdalas en la carpeta "fotos" y escribe la ruta en src.
+  // Con src vacío se muestra un dibujo de muestra.
+  fotos: [
+    { src: "fotos/juntos.webp", pie: "Tú y yo" }
+  ],
+
+  // Canción: guarda el MP3 en la carpeta "musica" y escribe la ruta en archivo.
+  // Con archivo vacío suena una cajita de música de muestra.
+  cancion: { titulo: "Nuestra canción", artista: "I Love You So, The Walters", archivo: "musica/cancion.mp3" },
+
+  // Canción de "Lo nuestro": solo suena al presionar el botón de esa pantalla
+  cancionNuestra: { titulo: "Para este momento", artista: "Presiona y escúchala", archivo: "musica/nosotros.mp3" },
+
+  // ─── RECORRIDO: de la playa hacia adentro del mar ───
+  recorrido: {
+    corona: "Hecho por Rubén, solo para ti",
+    titulo: ["Feliz año nuevo 2027,", "mi persona favorita"],
+    texto: "Guardé unas cosas aquí abajo para ti: cómo empezamos, las fotos que más me gustan, una carta en una botella y doce deseos para el año que viene.",
+    capitulos: ["Capítulos de", "nuestra historia"],
+    historia: [
+      { foto: "fotos/r/c1.webp", nombre: "De casualidad", texto: "No te estaba buscando y apareciste. En 2025 nos cruzamos sin planearlo, y desde ese día le debo un favor a la casualidad." },
+      { foto: "fotos/r/c2.webp", nombre: "Los días simples", texto: "Algo de tomar entre los dos, un juego, caminar de la mano sin afán. Ahí entendí que lo bonito contigo no necesita plan." },
+      { foto: "fotos/r/c3.webp", nombre: "Quedarse", texto: "No siempre sale todo perfecto, y aun así nos buscamos. Quedarse también es una forma de querer, y a mí me gusta quedarme contigo." },
+      { foto: "fotos/r/c4.webp", nombre: "Rumbo a 2027", texto: "Este capítulo todavía está en blanco. Lo único que ya sé es con quién lo quiero escribir." }
+    ],
+    tomas: ["Algunas de", "mis fotos favoritas de ti"],
+    fotos: ["fotos/r/g1.webp", "fotos/r/g2.webp", "fotos/r/g3.webp", "fotos/r/g4.webp", "fotos/r/g5.webp", "fotos/r/g6.webp", "fotos/r/g7.webp", "fotos/r/g8.webp"],
+    botella: ["Ábrela cuando", "la encuentres"],
+    carta: {
+      saludo: "Hola, mi amor:",
+      texto: [
+        "Antes la gente metía cartas en botellas y confiaba en que el mar las llevara a la persona correcta. Yo te puse esta donde sabía que ibas a llegar.",
+        "Quiero que sepas que me haces bien. Me gusta cómo te ríes, cómo me miras cuando digo una tontería y cómo un día normal deja de ser normal apenas te veo.",
+        "Gracias por este año. Si el que viene se parece un poquito a este, ya gané."
+      ],
+      firma: "Con mucho amor, Rubén"
+    },
+    uvas: ["Doce uvas,", "doce deseos para ti"],
+    uvasTexto: "Esta noche se comen doce uvas y se piden doce deseos. Yo ya pedí los míos, y todos son para ti. Toca cada uva.",
+    deseos: [
+      "Que te rías tan fuerte que se te olvide de qué te reías.",
+      "Salud para ti y para la gente que quieres.",
+      "Dormir tranquila y despertar con ganas.",
+      "Un viaje, aunque sea corto, pero juntos.",
+      "Que te salga eso que tanto has trabajado.",
+      "Más fotos donde salgamos riéndonos.",
+      "Paciencia para los días raros.",
+      "Que nunca dudes de lo linda que eres.",
+      "Comida rica y tiempo para disfrutarla.",
+      "Canciones nuevas que se vuelvan nuestras.",
+      "Que me dejes cuidarte cuando lo necesites.",
+      "Volver a leer esto en un año, sentados los dos."
+    ],
+    final: "Feliz año nuevo, mi amor. Que se cumplan todos."
+  },
+
+  // ─── JARDÍN ───
+  jardin: {
+    corona: "una carta que florece",
+    titulo: ["Para ti,", "mi todo"],
+    sueno: ["Eres mi sueño", "más bonito"],
+    parrafos: [
+      "En un mundo lleno de días iguales, tú eres el que siempre recuerdo. Te fijas en cosas que nadie ve y haces que yo también las vea.",
+      "Unas flores no alcanzan. Por eso te sembré un jardín entero, para que vengas cuando quieras."
+    ],
+    firma: "Siempre tuyo, Rubén",
+    razones: ["Seis razones", "por las que te amo"],
+    tarjetas: [
+      ["rosa", "Tu sonrisa", "Llega primero que tú y cambia todo el lugar."],
+      ["estrella", "Tu alma", "Buena de verdad, sin que nadie te esté mirando."],
+      ["cerezo", "Tu ternura", "Me dan ganas de ser mejor cada vez que la veo."],
+      ["sol", "Tu risa", "Mi sonido favorito, por encima de cualquier canción."],
+      ["hibisco", "Tu fuerza", "Puedes con más de lo que crees, y yo lo he visto."],
+      ["corazon", "Simplemente tú", "En todas tus versiones y a cualquier hora."]
+    ],
+    cantero: ["Un jardín que creció", "solo para ti"],
+    flores: [
+      ["rosa", "Rosa", "Amor, del que no hay que explicar."],
+      ["cerezo", "Flor de cerezo", "Lo bonito dura poco, por eso contigo no quiero perder ni un minuto."],
+      ["loto", "Loto", "Creces hasta en los días difíciles."],
+      ["hibisco", "Hibisco", "Delicada y fuerte a la vez, como tú."],
+      ["margarita", "Margarita", "Me quiere, mucho, poquito… Yo ya sé la respuesta."],
+      ["tulipan", "Tulipán", "Amor sincero. Por eso te recibí con tulipanes."],
+      ["girasol", "Girasol", "Siempre termino mirando hacia ti."]
+    ],
+    fotos: ["Nosotros,", "en cuatro palabras"],
+    palabras: [["fotos/r/j1.webp", "eres"], ["fotos/r/j2.webp", "mi"], ["fotos/r/j3.webp", "lugar"], ["fotos/r/j4.webp", "seguro"]],
+    fin: ["Te amo", "más de lo que cabe aquí"],
+    finTexto: "No importa a dónde nos lleve la vida: en algún rincón hay un jardín con tu nombre, y yo lo estoy regando."
+  },
+
+  // ─── GALAXIA ───
+  galaxia: {
+    frases: ["Mi universo", "Eres mi calma", "Mi casualidad favorita", "Contigo siempre", "Mi lugar seguro", "3 millones", "Mi persona favorita", "Tú y yo", "Rumbo a 2027", "Mi suerte", "Aquí me quedo", "Te elijo", "Mi luz", "Mi hogar"],
+    mensajes: {
+      corazon: ["Mi amor,", "Hice un universo chiquito y en el centro te puse a ti. No fue difícil decidirlo: todo lo demás ya giraba a tu alrededor.", "Si un día me sientes lejos, entra aquí. Yo sigo en la misma órbita."],
+      ustedes: ["Tú y yo", "Tú con tus rizos y yo con una capa prestada. No volamos, pero cuando te ríes se siente parecido.", "Mi único superpoder es quererte, y ese no se gasta."],
+      solluna: ["Sol y Luna", "Uno cuida el día y la otra cuida la noche. Yo te cuido en los dos turnos."],
+      bosque: ["Hoja y Flor", "Crecen despacio, uno al lado del otro. Así me gusta querernos: sin afán y con raíz."],
+      marea: ["Ola y Brasa", "Son distintos y aun así se buscan. A nosotros nos pasa igual, y por eso funciona."]
+    },
+    firma: "Siempre tuyo, Rubén"
+  },
+
+  // Vales que ella te puede cobrar
+  vales: ["un abrazo largo", "una salida a comer", "una tarde de películas"],
+
+  // La carta completa está en el archivo carta.js, al lado de este. Se cambia allá.
+};
+</script>
+<script src="carta.js"></script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cor" viewBox="-44 -40 88 76"><path d="M0 32C-42 5-46-17-31-29-19-38-5-32 0-19 5-32 19-38 31-29 46-17 42 5 0 32Z"/></symbol>
+</svg>
+
+<main>
+
+<!-- ═════════ APERTURA: sobre, portada, recuerdos, carta, caja, disco y cierre ═════════ -->
+<style>
+.r3{--sang:#8c1411;--cur:"Style Script","Great Vibes","Segoe Script",cursive;--ser:"Tinos","Times New Roman",Georgia,serif;--lap:"Patrick Hand","Segoe Print",cursive;padding:0;color:#fff;background:radial-gradient(120vmax 90vmax at 30% 10%,#a31d18,#8c1411 55%,#6f0d0c)}
+.r3.on{display:block;animation:none}
+.r3 h1,.r3 h2{font-family:var(--cur);font-weight:400;color:#fff;padding:0;text-align:center}
+.r3 .fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.r3 picture{position:absolute;inset:0}
+.r3 .capa{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.r3 .hueco{position:absolute;overflow:hidden;background:#d9c9c4}
+.r3 .hueco>*{width:100%;height:100%;object-fit:cover;display:block}
+.r3 button{touch-action:manipulation;font-family:var(--ser);color:inherit;background:none;border:0;cursor:pointer}
+.r3 :focus-visible:not([tabindex='-1']){outline:3px solid #fff}
+.trazo{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.dibuja path{stroke-dasharray:1;animation:dibuja 1.8s 1s ease-in-out backwards}
+@keyframes dibuja{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.llega{opacity:0;translate:0 46px;transition:opacity .8s,translate .9s cubic-bezier(.2,.8,.3,1);transition-delay:var(--d,0s)}
+.llega.ya{opacity:1;translate:0 0}
+#intro{position:fixed;inset:0;z-index:15;cursor:pointer}
+#intro{background:#fff;will-change:opacity}
+#intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff;will-change:transform}
+
+body.r3on{background:#8c1411}
+#correo{overflow:hidden;background:#3a1428}
+.buzon{position:absolute;left:70.500%;top:55%;width:min(39vw,74vh,1120px);translate:-50% -50%}
+.buzon h1{position:absolute;left:-20%;right:-20%;bottom:calc(100% - 1%);font-size:clamp(38px,8.2vh,110px);line-height:1;text-shadow:0 .03em .05em #4a0f4a,0 0 .32em #4a0f4ae6,0 0 .7em #4a0f4a99}
+.buzon p{position:absolute;left:-10%;right:-10%;top:calc(100% - 1%);text-align:center;font:700 clamp(16px,2.300vh,28px)/1.2 var(--ser);text-shadow:0 1px 3px #3c0a34,0 0 12px #3c0a34,0 0 22px #3c0a34}
+.sobre3{position:relative;width:100%;aspect-ratio:1400/1008;transform-style:preserve-3d;will-change:transform}
+.sobre3 img,.sobre3 .solapa{position:absolute;left:0;top:0;width:100%;height:100%;display:block;will-change:transform;-webkit-user-drag:none;user-select:none}
+.sobre3 .piso{transform:translateZ(-6px)}.sobre3 .atras{transform:translateZ(-5px)}
+.sobre3 .carta0{left:10.400%;top:14.170%;width:79.200%;height:75%;transform:translateZ(1px)}
+.sobre3 .frente{transform:translateZ(2px)}.sobre3 .sombra{transform:translateZ(2.500px)}
+.sobre3 .solapa{top:8.333%;height:61.110%;transform-origin:50% 0;transform-style:preserve-3d;transform:translateZ(3px) rotateX(0deg)}
+.sobre3 .solapa img{backface-visibility:hidden;-webkit-backface-visibility:hidden}.sobre3 .solapa .dentro3{transform:rotateX(180deg)}
+.sobre3 button{position:absolute;inset:8% 6%;transform:translateZ(20px);padding:0;border-radius:18px;-webkit-tap-highlight-color:transparent}
+.sobre3 picture{display:contents}.buzon .toque{perspective:1800px;transition:transform .16s cubic-bezier(.3,.7,.4,1)}.buzon:has(button:active) .toque{transform:scale(.972)}
+#correo .fondo{object-position:22% 50%}
+#velo{position:absolute;inset:0;background:#1d0716;opacity:0;pointer-events:none}
+#hojaz{position:fixed;left:0;top:0;background:#fdf0df;border-radius:10px;opacity:0;pointer-events:none;z-index:18;transform-origin:0 0;will-change:transform,opacity}
+@media(max-aspect-ratio:1/1){.buzon{left:50%;top:81.500%;width:min(76vw,35vh);width:min(76vw,35svh)}.buzon h1{font-size:min(11vw,5.300vh);bottom:calc(100% - 5%)}.buzon p{top:calc(100% - 3%)}}
+
+.portada{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;display:grid;place-items:center}
+.r3 .letrero{position:relative;display:grid;grid-template-columns:auto auto 1fr;align-items:end;font-size:min(21vw,22vh,176px);line-height:.80;rotate:-5deg;color:#7d0d12;text-shadow:0 0 .22em #fff,0 0 .5em #fffa;text-align:left}
+.letrero .l1{grid-column:1}.letrero .n{font:700 .26em/1 var(--ser);align-self:center;padding:0 .1em 0 .5em}
+.letrero .cz{width:.42em;align-self:center;margin-left:.12em}
+.letrero .l2{grid-column:1/-1;padding-left:.32em}.letrero .l3{grid-column:1/-1;font-size:.60em;line-height:1.05;justify-self:end;margin-top:.12em}
+.letrero .rubrica{position:absolute;left:.1em;bottom:-.34em;width:1.25em}
+.letrero .l1{animation:deizq .9s .15s cubic-bezier(.2,.8,.2,1) backwards}.letrero .l2{animation:deder 1s .3s cubic-bezier(.2,.8,.2,1) backwards}.letrero .l3,.letrero .n{animation:deder 1s .5s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes deizq{from{opacity:0;translate:-60vw 0}}@keyframes deder{from{opacity:0;translate:60vw 0}}
+.r3 .baja{padding:0;filter:drop-shadow(0 0 5px #fff);color:#7d0d12;position:absolute;bottom:max(16px,3vh);left:50%;translate:-50% 0;width:54px;height:54px;color:#7d0d12;animation:flota 2.4s ease-in-out infinite}
+.baja svg{width:100%}
+
+.tarjeta3{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,4vw,60px);align-items:center;width:min(1120px,90%);margin:0 auto;padding:clamp(56px,10vh,110px) 0 clamp(90px,14vh,150px)}
+.tarjeta3 .marco3{position:relative;aspect-ratio:3/3.9;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px #3b040499}
+.tarjeta3 .texto3{position:relative;border:3px solid #fff;border-radius:20px;padding:clamp(22px,3vw,38px) clamp(18px,2.4vw,34px);text-align:center;font:700 clamp(17px,1.55vw,20px)/1.42 var(--ser)}
+.tarjeta3 .texto3::before{content:"";position:absolute;inset:5px;border:1px solid #fff9;border-radius:15px;pointer-events:none}
+.tarjeta3 h2{font:700 clamp(21px,2vw,27px)/1.2 var(--ser);margin-bottom:.8em;text-transform:uppercase}
+.tarjeta3 .orla{width:150px;margin:0 auto 14px;position:absolute;left:50%;translate:-50% 0;top:-62px}
+.garab{position:absolute;color:#fff}
+
+.muro3{position:relative;padding:clamp(40px,7vh,80px) 0 clamp(56px,9vh,100px);overflow:hidden;box-shadow:inset 0 0 90px #4d0a2a}
+.muro3 .fondo{filter:saturate(1.1)}
+.muro3 h2{position:relative;font-size:clamp(46px,6.4vw,84px);line-height:1;text-shadow:0 3px 18px #5a1038}
+.fotos3{--h:14.200vw;position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(4px,.7vw,16px) clamp(2px,.8vw,20px);width:96%;margin:clamp(18px,3vh,34px) auto 0}
+.fotos3 .pola{height:var(--h)}.fotos3 .pola:nth-child(1){margin-right:calc(var(--h)*.17)}
+.pola{position:relative;aspect-ratio:800/900;rotate:var(--g,0deg);transition:rotate .4s,scale .4s}
+.pola .hueco{left:15%;top:12.4%;width:70%;height:63.2%}
+.pola.ancha{aspect-ratio:1020/800}.pola.ancha .hueco{left:10.500%;top:12.500%;width:79%;height:63%}.pola .vacia{background:#f3e8e4;display:grid;place-items:center;color:#cf8f9c}.pola .vacia svg{width:34%;height:auto}
+.pola .pie3{position:absolute;left:15%;right:15%;top:77%;height:12%;display:grid;place-items:center;font:clamp(14px,1.5vw,20px)/1 var(--lap);color:#4a1a22;text-align:center;white-space:nowrap}
+@media(hover:hover){.fotos3 .pola:hover{rotate:0deg;scale:1.08;z-index:3}}
+.ruta{position:absolute;left:99%;top:4%;width:29%;color:#5d0d1c;overflow:visible;pointer-events:none}
+
+.favor3{position:relative;text-align:center;padding:clamp(70px,12vh,130px) 0 clamp(80px,13vh,140px);overflow:hidden}
+.favor3 h2,.favor3 .te{font:700 clamp(23px,2.7vw,36px)/1.2 var(--ser);text-transform:uppercase}
+.tiras3{--h:min(28.600vw,800px);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1.200vw .5vw;margin:clamp(16px,3vh,34px) auto}
+.peli3{position:relative;height:var(--h);aspect-ratio:1500/1400;rotate:var(--g);transition:scale .45s cubic-bezier(.22,1,.36,1)}
+.peli3.media{height:calc(var(--h)*.79);aspect-ratio:1720/1330}.peli3.ancha{height:calc(var(--h)*.79);aspect-ratio:1760/1240}
+.peli3 .hueco{background:#1a1413}
+.tiras3 .llega:has(.va){z-index:3;position:relative}
+@media(min-width:1000px){.peli3:has(.va){scale:1.14}.favor3>.garab{top:34px!important}}
+.ver3 span{width:clamp(46px,3.600vw,72px)!important}
+.ver3{position:absolute;z-index:2;padding:0;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}.ver3 span{width:clamp(56px,9vw,78px);aspect-ratio:1;border-radius:50%;background:#fffffff0;display:grid;place-items:center;box-shadow:0 8px 24px #0006;transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .3s}.ver3 svg{width:38%;fill:#8c1411;margin-left:7%}.ver3.carga span{animation:late3 .7s ease-in-out infinite alternate}@keyframes late3{to{transform:scale(.86);opacity:.7}}.ver3:active span{transform:scale(.92)}.ver3.va span{opacity:0;transform:scale(.8)}.ver3.va:hover span,.ver3.va:focus-visible span{opacity:.85;transform:none}
+.leeme{position:absolute;right:max(3vw,10px);bottom:3vh;display:flex;align-items:center;gap:6px;padding:6px;font:700 19px/1.1 var(--ser)}
+.leeme i{display:block;width:92px;aspect-ratio:1000/1330;background:url(img/hojas.webp) 0 0/200% 100%;rotate:7deg;transition:rotate .3s}.leeme:hover i{rotate:-3deg}
+.leeme svg{width:58px}
+
+#papeles .rumbo{font-size:clamp(36px,6.200vw,78px);line-height:1.05;padding:clamp(20px,4vh,44px) 16px 0}
+.hojas3{display:grid;grid-template-columns:1fr 1fr;width:min(1060px,96%);margin:0 auto;padding-top:clamp(20px,4vh,50px)}
+.hoja3{position:relative;aspect-ratio:1000/1330;background:url(img/hojas.webp) 0 0/200% 100%;container-type:inline-size;color:#2c2022;animation:vuelahoja 1.1s cubic-bezier(.2,.8,.25,1) backwards}
+.hoja3:nth-child(2){background-position:100% 0;animation-delay:.25s}
+@keyframes vuelahoja{from{opacity:0;translate:-70vw 12vh;rotate:-26deg}}
+.hoja3 .dentro{position:absolute;inset:11% 8% 10% 19%;rotate:-1.7deg;animation:entra .8s 1.3s backwards}
+.hoja3:nth-child(2) .dentro{inset:10.5% 18.5% 10% 10%;rotate:1.4deg;font:19px/1.27 var(--lap)}
+.hoja3 .dentro p{margin:0 0 .5em;text-indent:1.2em}.hoja3 .dentro p:first-child,.hoja3 .dentro p:last-child{text-indent:0}
+.hoja3 .pola{width:53%;margin:1% auto 0;--g:-2deg}
+.washi{position:absolute;left:36%;top:0;width:28%;height:8.500%;background:#cf2a2eee;rotate:-3deg;display:flex;justify-content:space-evenly;align-items:center;box-shadow:0 1px 3px #0004;clip-path:polygon(0 0,2% 14%,0 28%,2% 42%,0 57%,2% 71%,0 85%,2% 100%,98% 100%,100% 85%,98% 71%,100% 57%,98% 42%,100% 28%,98% 14%,100% 0)}
+.washi svg{width:12%;fill:#fff}
+.hoja3 .pareja3{display:block;width:70%;margin:3% auto 0}
+
+.lata3{position:relative;width:min(760px,104vw);aspect-ratio:1;margin:clamp(10px,4vh,50px) calc(50% - min(380px,52vw)) clamp(50px,9vh,100px)}
+.lata3 .hueco{translate:-50% -50%;rotate:var(--g)}
+.mini{position:absolute;left:63%;top:71%;width:24%;aspect-ratio:1;padding:0;border-radius:50%;transition:scale .25s}.mini:hover{scale:1.06}
+.vinilo{position:relative;width:100%;aspect-ratio:1}
+.vinilo .etq{position:absolute;left:34.1%;top:34.1%;width:31.8%;height:31.8%;border-radius:50%;overflow:hidden;background:#f6efe9;padding:2.6%}
+.vinilo .etq>:first-child{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.vinilo .aro{position:absolute;inset:0;width:100%;height:100%;fill:#fff;animation:gira 14s linear infinite}
+.vinilo .etq{animation:gira 5s linear infinite paused}.suena .vinilo .etq{animation-play-state:running}
+
+#tornamesa.on{display:grid;place-items:center;min-height:100vh;min-height:100svh}
+.plato{position:relative;width:min(1180px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:24px 0}
+.plato h2{position:relative;grid-column:1/-1;font-size:clamp(40px,5.6vw,74px);line-height:1.05;justify-self:end;padding:0 5vw 10px 16px;z-index:2}
+.plato .vinilo{width:min(118%,84vh);justify-self:start;margin-left:-6%;animation:rueda 1.5s cubic-bezier(.2,.75,.3,1) backwards}
+@keyframes rueda{from{translate:-110% 0;rotate:-200deg}}
+.cinta3{position:relative;z-index:2;margin:0 5vw 0 -8vw;background:#0d0b0c;box-shadow:0 24px 50px #2a0303b0;rotate:-2deg;animation:deder 1.1s .5s cubic-bezier(.2,.8,.2,1) backwards}
+.cinta3 .cab{display:flex;gap:12px;align-items:center;padding:12px 16px;font:700 18px/1.25 var(--ser)}
+.cinta3 .cab small{display:block;font-weight:400;font-size:15px;opacity:.85}
+.cinta3 .cab .hueco{position:static;width:38px;height:38px;border-radius:50%;flex:none}
+.cinta3 .pant{position:relative;aspect-ratio:16/9;width:100%;padding:0;display:block;overflow:hidden}
+.cinta3 .pant>*{width:100%;height:100%;object-fit:cover;border:0;display:block}
+.cinta3 .toca3{position:absolute;left:23%;top:77%;margin:0;translate:-50% -50%;width:clamp(58px,14%,110px);height:auto;aspect-ratio:1;border-radius:50%;background:#8c1411;display:grid;place-items:center;box-shadow:0 8px 20px #0005;animation:late5 1.1s ease-in-out infinite alternate}.va .toca3{animation:none}@keyframes late5{to{transform:scale(1.09)}}
+.cinta3 .toca3 svg{width:38%;fill:#fff;margin-left:7%}.suena .cinta3 .toca3 svg{margin-left:0}
+.nav3{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;padding:22px 5vw 6px}
+.nav3 button,.nav3.solo{display:flex;align-items:center;gap:8px;min-height:50px;padding:0 20px 0 14px;border-radius:99px;background:#1d060ec4;border:1px solid #ffffff4d;color:#fff;font:700 18px/1 var(--ser);transition:transform .18s cubic-bezier(.22,1,.36,1);-webkit-tap-highlight-color:transparent}
+.nav3 button:last-child{padding:0 14px 0 20px}.nav3 button:active,.nav3.solo:active{transform:scale(.95)}.nav3 svg{width:22px;height:22px}
+.nav3.solo{position:absolute;left:max(14px,2vw);bottom:max(24px,5vh);width:54px;height:54px;padding:0 3px 0 0;justify-content:center}
+#grande{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vinilo .brillo3{position:absolute;inset:2%;border-radius:50%;pointer-events:none;background:conic-gradient(#fff0 0 4%,#ffffff1f 7%,#fff0 11% 38%,#ffffff14 42%,#fff0 47% 63%,#ffffff1a 66%,#fff0 70%);animation:gira 1.8s linear infinite paused}.suena .vinilo .brillo3{animation-play-state:running}
+.vinilo .etq{animation-duration:1.8s}
+#pant .clip3{position:absolute;inset:0;opacity:0;transition:opacity .5s;background:#fcfcfc}#pant.visto .clip3{opacity:1}#pant .toca3{transition:opacity .35s}#pant.va .toca3{opacity:0}@media(hover:hover){#pant.va:hover .toca3{opacity:.9}}
+#tunel.on{position:fixed;inset:0;background:#0b0207;overflow:hidden}#tunel{min-height:0}
+#lienzo{position:absolute;inset:0;width:100%;height:100%;display:block}
+#tornamesa .nav3{position:fixed;z-index:4;pointer-events:none}#tornamesa .nav3 button{pointer-events:auto}#tunel .nav3{position:absolute}
+#tornamesa .nav3,#tunel .nav3{left:0;right:0;bottom:0;padding:0 max(16px,2.400vw) max(20px,calc(env(safe-area-inset-bottom) + 8px))}
+#tunel.quieto{background:#0b0207 url(img/tunel.webp) 50% 50%/cover}#tunel.quieto #lienzo{display:none}
+.oculto3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#telon{position:fixed;inset:0;background:#0b0207;opacity:0;pointer-events:none;z-index:17;will-change:opacity}
+#cierre .letrero{color:#eaf6ff;text-shadow:0 .03em .16em #35103f,0 0 .5em #35103f99}
+.letrero.largo{font-size:min(13.200vw,13.500vh,165px);line-height:1;row-gap:.04em;white-space:nowrap}.letrero.largo .l1{font-size:1.18em}.letrero.largo .l2,.letrero.largo .l3,.letrero.largo .l4{grid-column:1/-1;justify-self:start;margin:0}
+.letrero.largo .l2{padding-left:.35em;font-size:1em}.letrero.largo .l3{padding-left:.1em;font-size:.86em;line-height:1.05}.letrero.largo .l4{justify-self:end;font-size:1.18em;animation:deder 1s .7s cubic-bezier(.2,.8,.2,1) backwards}
+#cierre .tinte{position:absolute;inset:0;background:linear-gradient(#5a1a7055,#b0205033 55%,#3a0c4a77)}
+.r3 .masx{position:absolute;bottom:max(24px,5vh);left:50%;translate:-50% 0;font:700 19px/1 var(--ser);color:#7d0d12;background:#fff6ee;border-radius:99px;min-height:54px;padding:0 30px;white-space:nowrap;box-shadow:0 8px 24px #2a0826aa;transition:scale .2s}.masx:hover{scale:1.04}
+
+@media(min-width:1000px) and (min-aspect-ratio:13/10){
+#papeles.on{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;place-content:center;align-items:center;column-gap:1vw;row-gap:2.600vh;min-height:100vh}
+#papeles .rumbo{grid-column:1/-1;font-size:clamp(34px,8vh,116px);padding:0}
+.hojas3{width:min(112vh,58vw);padding:0;margin:0}.lata3{width:min(86vh,39.500vw);margin:0;translate:none}
+}
+@media(max-width:760px){
+.tarjeta3{grid-template-columns:1fr 1fr;gap:18px;padding-bottom:130px}.tarjeta3 .texto3{grid-column:1/-1;grid-row:1}
+.tiras3{gap:10px 0}.peli3,.peli3.media,.peli3.ancha{height:auto;width:98vw}
+.fotos3{--h:calc(48.500vw*1.125);gap:6px 1vw;width:100%}.fotos3 .pola{height:auto;width:48.500vw}.fotos3 .pola.ancha{width:90vw}.fotos3 .pola:nth-child(1){margin-right:0}.pola .pie3{font-size:15px}.ruta{left:88%;top:5%;width:24%;z-index:2}
+.hojas3{grid-template-columns:1fr;width:min(520px,104vw);margin-left:50%;translate:-50% 0}
+.plato{grid-template-columns:1fr;gap:0;padding:26px 0}.plato h2{justify-self:center;padding:0 14px 6px;text-align:center}.plato .vinilo{width:min(112vw,52vh);width:min(112vw,52svh);margin-left:-7vw}.cinta3{margin:-30% 4vw 84px 12vw}.cinta3 .cab{padding:7px 14px}
+#tornamesa.on{align-items:start}
+.leeme{bottom:14px}.favor3{padding-top:128px;padding-bottom:190px}.favor3>.garab{top:24px!important}
+}
+@media(max-aspect-ratio:1/1){#historia .portada{align-items:start;padding-top:6.5vh}#historia .rubrica{display:none}}
+/* celular: imágenes livianas y nada de filtros en vivo */
+@media(max-width:760px){.hoja3,.leeme i{background-image:url(img/m/hojas.webp)}.muro3 .fondo{filter:none}.r3 .baja{filter:none}body{background-attachment:scroll}.marco3{box-shadow:0 8px 18px #3b040480}}
+#intro b{position:absolute;left:50%;top:50%;width:34px;margin:-15px -17px;opacity:0;animation:espera3 1.300s .9s ease-in-out infinite alternate}#intro b svg{fill:#e88aa2;width:100%;height:auto}#intro.va b{display:none}
+#intro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@keyframes espera3{from{opacity:.25;transform:scale(.86)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.llega{opacity:1;translate:0 0}}
+@media(max-aspect-ratio:1/1){.letrero.largo .cz{display:none}}
+.nav3 button{white-space:nowrap}
+@media(min-width:761px){.nav3 button{font-size:max(18px,1.800vh);min-height:max(50px,4.600vh)}}
+@media(min-width:761px){.plato{width:min(100%,max(1180px,142vh))}.plato .vinilo{width:min(118%,78vh)}.plato h2{font-size:clamp(40px,5.600vw,max(74px,9vh))}.cinta3 .cab{font-size:clamp(18px,1.900vh,30px)}.cinta3 .cab small{font-size:.83em}.cinta3 .cab .hueco{width:2.100em;height:2.100em}}
+@media(max-width:374px){.nav3 button{padding:0 14px 0 10px;font-size:16px}.nav3 button:last-child{padding:0 10px 0 14px}}
+/* ═════════ Firma del sobre, corazones que cuelgan, canción ═════════ */
+.sobre3 .firma3{position:absolute;left:12%;right:12%;top:67%;height:21%;transform:translateZ(2.200px);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Mea Culpa","Great Vibes","Vivaldi",cursive;color:#f8e3b4;text-shadow:0 .02em 0 #6b0a10,0 .05em .09em #3d0408b0;-webkit-text-stroke:.012em #f8e3b4;line-height:.98;white-space:nowrap;pointer-events:none;container-type:size}
+.firma3 span{font-size:39cqh}.firma3 b{font-weight:400;font-size:52cqh;margin-top:-.1em}@media(max-width:760px){.sobre3 .firma3{-webkit-text-stroke-width:.3px}.firma3 span{font-size:45cqh}.firma3 b{font-size:54cqh}}
+.pen5{animation:pendulo var(--t,4s) ease-in-out infinite alternate;animation-delay:var(--r,0s)}
+@keyframes pendulo{from{transform:rotate(calc(var(--a,6deg)*-1))}to{transform:rotate(var(--a,6deg))}}
+.pen5 .late5{animation:latido5 1.6s ease-in-out infinite;animation-delay:var(--r,0s);transform-box:fill-box;transform-origin:50% 60%}
+@keyframes latido5{0%,40%,100%{transform:scale(1)}14%{transform:scale(1.13)}26%{transform:scale(.97)}}
+.guirnalda{z-index:2;overflow:visible}.guirnalda .pen5{cursor:pointer;-webkit-tap-highlight-color:transparent}.guirnalda .toque5{fill:#0000;stroke:none;pointer-events:all}
+#tornamesa.on{height:100vh;height:100svh;min-height:0;overflow:hidden}
+#pant .invita5{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:.1em;padding:0 6% 17%;text-align:center;background:radial-gradient(90% 120% at 50% 20%,#7d1030,#3a0618 62%,#1b030d);color:#ffe6ea;transition:opacity .45s}
+.invita5 b{font:400 clamp(31px,4.600vw,88px)/1 var(--cur)}.invita5 i{font:400 clamp(15px,1.500vw,27px)/1.3 var(--ser);opacity:.86}
+#pant.visto .invita5{opacity:0}body:has(#prueba.on) #musica{top:auto;bottom:14px}@media(max-width:700px){#prueba .guirnalda.i{width:118px;left:4px}}@media(max-width:760px){#tornamesa .plato .vinilo{width:min(112vw,calc(100svh - 334px))}#cierre .masx{left:calc(50% + 28px);padding:0 24px}}#pant .clip3{background:#000;object-fit:contain;pointer-events:none}
+.cinta3 .toca3{left:50%;top:79%;background:#ff3f74;width:clamp(54px,13%,104px)}
+.tiras3 video{pointer-events:none}
+#letra3{position:absolute;left:50%;top:50%;width:min(68vh,92vw);aspect-ratio:1;translate:-50% -50%;mix-blend-mode:screen;-webkit-mask:radial-gradient(closest-side,#000 70%,#0000);mask:radial-gradient(closest-side,#000 70%,#0000);pointer-events:none;opacity:0;transition:opacity .8s}#letra3.ya{opacity:1}
+@media(min-width:761px){.plato{height:100%;grid-template-rows:auto minmax(0,1fr);padding:2.500vh 0 10vh}.plato .vinilo{width:min(118%,74vh)!important;align-self:center}.plato h2{font-size:min(5.400vw,9.500vh)!important;padding-bottom:0}}
+
+#capitulos h2,#jardin h2,#galaxia h2{padding:0}#capitulos h2{text-align:left}#capitulos .inicio5 h2,#capitulos .hallar5 h2{text-align:center}
+#capitulos .tomas5 button,#jardin .razon5 button{transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .4s,opacity .8s,translate .9s cubic-bezier(.2,.8,.3,1)}
+/* ═════════ Recorrido: del atardecer hacia adentro del mar ═════════ */
+#capitulos{--oro:#ffd35c;--rs:#ff5fa8;--tx:#ffe8ef;--tt:"Fraunces",Georgia,"Times New Roman",serif;--cu:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(#8d1750 0,#6d0f42 9%,#520b37 26%,#38072b 55%,#220420 82%,#170217);color:var(--tx);font:400 clamp(16px,1.100vw,27px)/1.65 var(--cu);overflow:clip}
+#capitulos h2,#capitulos h3{font-family:var(--tt);font-weight:600;letter-spacing:-.02em;line-height:1.04;text-wrap:balance;color:#fff3f6}
+#capitulos h2{font-size:clamp(38px,5.400vw,104px)}#capitulos h2 em,#jardin h2 em{font-style:italic;color:var(--oro);display:block}
+.seccion5{position:relative;z-index:1;width:min(max(1180px,62vw),88vw);margin:0 auto;padding:clamp(70px,13vh,150px) 0}
+.corona5{font:600 clamp(15px,1.100vw,20px)/1.4 var(--cu);color:#ffb3cf;margin:0 0 14px}
+.inicio5{min-height:100vh;min-height:100svh;display:grid;align-content:center;justify-items:center;text-align:center;padding-block:90px}
+.inicio5 h2{font-size:clamp(44px,7vw,136px)!important}.inicio5 p{max-width:34em;margin:22px auto 30px}
+.fila5{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+#capitulos .bt5,#jardin .bt5{font:600 clamp(17px,.900vw,23px)/1 var(--cu);min-height:clamp(52px,2.700vw,68px);padding:0 1.55em;border-radius:99px;color:#3a0524;background:linear-gradient(#ff86bd,#ff5fa8);transition:transform .18s cubic-bezier(.22,1,.36,1)}
+#capitulos .bt5.claro,#jardin .bt5.claro{background:#ffffff14;color:#fff;box-shadow:inset 0 0 0 1px #ffffff3d}
+.bt5:active{transform:scale(.96)}
+.burb5{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.burb5 i{position:absolute;bottom:-40px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffffffa8,#ff9cc84d 45%,#ff9cc800 72%);animation:sube5 linear infinite}
+@keyframes sube5{to{transform:translate3d(var(--x),-112vh,0)}}
+.luz5{position:absolute;left:0;right:0;top:0;height:130vh;pointer-events:none;background:conic-gradient(from 150deg at 50% -18vh,#0000 0deg,#ffb7d92e 7deg,#0000 13deg 19deg,#ffd9e92b 25deg,#0000 31deg,#ffb7d924 38deg,#0000 45deg 50deg,#ffe6c42b 55deg,#0000 61deg);-webkit-mask:linear-gradient(#000,#0000);mask:linear-gradient(#000,#0000)}
+.medusa5{position:absolute;pointer-events:none;animation:nada5 var(--t,7s) ease-in-out infinite alternate}.medusa5 svg{width:100%;overflow:visible;animation:late6 2.600s ease-in-out infinite alternate;transform-origin:50% 30%}
+@keyframes nada5{from{transform:translate3d(0,26px,0) rotate(var(--g,-6deg))}to{transform:translate3d(18px,-30px,0) rotate(calc(var(--g,-6deg)*-1))}}@keyframes late6{from{transform:scale(1.04,.94)}to{transform:scale(.95,1.06)}}
+@media(max-width:760px){.inicio5 .medusa5:first-child{left:auto!important;right:0;top:3%!important;width:54px!important}}
+.hondo5{position:fixed;right:max(10px,1.400vw);top:22vh;height:56vh;width:2px;background:#ffffff2e;border-radius:2px;z-index:2}
+.hondo5 i{position:absolute;inset:0;background:linear-gradient(#ff5fa8,#ffd35c);transform-origin:0 0;transform:scaleY(0)}
+.hondo5 b{position:absolute;right:10px;top:0;font:600 13px/1 var(--cu);color:var(--oro);font-variant-numeric:tabular-nums}
+.linea5{position:relative;display:grid;gap:clamp(34px,6vh,72px);margin-top:clamp(36px,6vh,70px);padding-left:clamp(46px,6vw,110px)}
+.linea5>.riel{position:absolute;left:clamp(15px,2vw,36px);top:10px;bottom:10px;width:2px;background:#ffffff24}.linea5>.riel i{position:absolute;inset:0;background:linear-gradient(#ff5fa8,#ffd35c);transform-origin:0 0;transform:scaleY(0)}
+.cap5{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(18px,3vw,54px);align-items:center;background:#ffffff0d;border:1px solid #ffffff1a;border-radius:26px;padding:clamp(14px,1.600vw,28px)}
+.cap5:nth-of-type(even) .ft5{order:2}
+.cap5::before{content:attr(data-n);position:absolute;left:calc(clamp(15px,2vw,36px) - clamp(46px,6vw,110px) - 17px);top:32px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#4a0a34;box-shadow:0 0 0 2px #ff5fa8,0 0 22px #ff5fa880;font:600 15px/1 var(--cu);color:#fff}
+.ft5{aspect-ratio:580/460;border-radius:18px;overflow:hidden;background:#0003}.ft5 img{width:100%;height:100%;object-fit:cover;display:block}
+#capitulos .cap5 h3{font-size:clamp(27px,2.900vw,54px);margin:4px 0 12px}.cap5 small{font:600 15px/1 var(--cu);color:var(--oro)}.cap5 p{margin:0;max-width:30em}
+.tomas5{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1vw,18px);margin-top:clamp(28px,5vh,56px)}
+#capitulos .tomas5 button{padding:0;border-radius:16px;overflow:hidden;aspect-ratio:1/1.080;background:#0003}.tomas5 img{width:100%;height:100%;object-fit:cover;display:block}
+@media(hover:hover){.tomas5 button:hover{transform:translateY(-6px) scale(1.015)}}.tomas5 button:active{transform:scale(.97)}
+.visor5{position:fixed;inset:0;z-index:12;display:grid;place-items:center;background:#12010ef0;padding:20px;cursor:zoom-out}.visor5 img{max-width:min(92vw,1000px);max-height:80vh;border-radius:20px;box-shadow:0 30px 80px #000a}
+.hallar5{text-align:center}
+#capitulos .bote5{width:clamp(150px,17vw,250px);margin:26px auto 0;display:block;padding:10px;animation:mece5 4.600s ease-in-out infinite alternate;transform-origin:50% 90%}.bote5 svg{width:100%;overflow:visible}
+@keyframes mece5{from{transform:rotate(-9deg) translateY(6px)}to{transform:rotate(9deg) translateY(-8px)}}
+.papel5{max-width:max(760px,40vw);margin:34px auto 0;text-align:left;background:linear-gradient(#5b1041,#430a33);border:1px solid #ff9cc84d;border-radius:26px;padding:clamp(24px,3.400vw,54px);box-shadow:0 24px 60px #0006}
+.papel5 h3{font-size:clamp(28px,3vw,46px);font-style:italic;color:var(--oro)!important;margin:0 0 16px}.papel5 p{margin:0 0 1em}.papel5 p:last-child{margin:0;text-align:right;font:italic 600 clamp(20px,1.700vw,28px)/1.3 var(--tt);color:#fff3f6}
+.papel5 span{animation:palabra5 .5s ease-out backwards;animation-delay:calc(var(--i)*52ms)}@keyframes palabra5{from{opacity:0}}
+.doce5{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.150fr);gap:clamp(20px,5vw,90px);align-items:center;margin-top:30px}
+.racimo5{position:relative;width:min(100%,max(400px,20vw));aspect-ratio:320/400;margin:0 auto}.racimo5>svg{position:absolute;left:0;top:0;width:100%;overflow:visible}
+#capitulos .uva5{position:absolute;width:24%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;padding:0;background:radial-gradient(circle at 34% 28%,#f4ffd6 0 7%,#c9ec8a 24%,#86bd45 58%,#4b7f22);box-shadow:inset -5px -7px 14px #2f5a1280,0 8px 16px #0005;transition:transform .2s cubic-bezier(.22,1,.36,1)}
+.uva5:active{transform:scale(.9)}#capitulos .uva5.fue{background:#ffffff0f;box-shadow:inset 0 0 0 1.500px #ffffff33;pointer-events:none}
+.deseo5{min-height:8.400em;display:grid;align-content:center}.deseo5 small{font:600 15px/1 var(--cu);color:var(--oro);margin-bottom:12px}.deseo5 b{font:600 clamp(25px,2.800vw,52px)/1.18 var(--tt);color:#fff3f6;text-wrap:balance;letter-spacing:-.01em}
+#cohetes5{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.sale5{display:flex;justify-content:space-between;gap:12px;width:min(max(1180px,62vw),88vw);margin:0 auto;padding:10px 0 max(34px,calc(env(safe-area-inset-bottom) + 20px));position:relative;z-index:1}
+@media(max-width:760px){.seccion5{padding-block:clamp(46px,8vh,80px)}.cap5,.doce5{grid-template-columns:1fr}.cap5:nth-of-type(even) .ft5{order:0}.tomas5{grid-template-columns:1fr 1fr}.seccion5{width:auto;margin:0 20px}.linea5{padding-left:38px}.linea5>.riel{left:9px}.cap5::before{left:-46px;width:34px;height:34px;top:22px}.hondo5{display:none}.racimo5{width:min(74vw,300px)}.deseo5{text-align:center;justify-items:center;min-height:9em}.sale5{width:auto;margin:0 20px}#capitulos .bt5,#jardin .bt5{font-size:16px;padding:0 20px}}
+
+/* ═════════ Jardín ═════════ */
+#jardin{--oro:#ff9fb6;--tt:"Cormorant Garamond",Georgia,serif;--cu:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(90vw 70vh at 20% 4%,#3a1026 0,#3a102600 70%),radial-gradient(80vw 70vh at 92% 48%,#2c0c22 0,#2c0c2200 70%),#13060f;color:#e6d2d9;font:300 clamp(17px,1.200vw,28px)/1.7 var(--cu);overflow:clip;text-align:center}
+#jardin h2{font:500 clamp(44px,6vw,116px)/1 var(--tt);color:#fff6f8;letter-spacing:-.015em}#jardin h3{font:500 clamp(25px,2.100vw,40px)/1.15 var(--tt);color:#fff6f8;margin:0 0 10px}
+.cinta5{font:italic 500 clamp(19px,1.600vw,29px)/1.3 var(--tt);color:#ff9fb6;margin:0 0 12px}
+#petalos5{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.flor5{width:clamp(80px,9vw,140px);margin:36px auto 0;animation:abre5 1.800s .3s cubic-bezier(.22,1,.36,1) backwards}@keyframes abre5{from{transform:scale(0) rotate(-150deg)}}
+.carta5{max-width:max(820px,44vw);margin:0 auto;background:#ffffff0a;border:1px solid #ffffff17;border-radius:30px;padding:clamp(30px,4.600vw,72px) clamp(22px,4vw,64px)}.carta5 p{margin:20px auto 0;max-width:36em}.carta5 .cinta5{margin:26px 0 0}.ram5{display:flex;justify-content:center;gap:10px;margin-bottom:20px}.ram5 svg{width:44px}
+.razon5{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.500vw,26px);margin-top:clamp(30px,5vh,60px)}
+#jardin .razon5 button{font:inherit;line-height:1.55;color:inherit;background:#1e0d18;border:1px solid #ffffff17;border-radius:26px;padding:clamp(22px,2.400vw,42px) clamp(16px,1.800vw,32px);display:flex;flex-direction:column;align-items:center}
+.razon5 svg{width:clamp(56px,5vw,86px);margin-bottom:18px;transition:transform .6s cubic-bezier(.22,1,.36,1)}@media(hover:hover){#jardin .razon5 button:hover{transform:translateY(-6px);border-color:#ff9fb680}.razon5 button:hover svg{transform:rotate(14deg) scale(1.1)}}.razon5 button:active{transform:scale(.97)}
+.cantero5{display:flex;justify-content:center;align-items:flex-end;gap:clamp(0px,1.400vw,30px);margin-top:46px}
+#jardin .cantero5 button{flex:0 1 max(118px,7vw);padding:0;transform-origin:50% 100%;-webkit-tap-highlight-color:transparent}.cantero5 svg{width:100%;overflow:visible}
+.cantero5 .tl5{transform-origin:50px 260px;transform:scaleY(0);transition:transform 1.400s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--k)*.12s)}.cantero5 .cb5{transform-origin:50px 62px;transform:translateY(190px) scale(0);transition:transform 1.400s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--k)*.12s)}
+.cantero5.ya .tl5{transform:none}.cantero5.ya .cb5{transform:none}.cantero5.ya button{animation:vaiven5 var(--t) ease-in-out infinite alternate}@keyframes vaiven5{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.dice5{min-height:5.400em;max-width:30em;margin:22px auto 0;display:grid;align-content:start}
+.fotos5{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.400vw,22px);max-width:max(980px,50vw);margin:clamp(28px,5vh,56px) auto 0}.fotos5 figure{margin:0;background:#1e0d18;border:1px solid #ffffff17;border-radius:24px;overflow:hidden}.fotos5 img{width:100%;aspect-ratio:580/460;object-fit:cover;display:block}.fotos5 figcaption{font:italic 500 clamp(21px,1.900vw,32px)/1 var(--tt);color:#ff9fb6;padding:14px 0 18px}
+.gran5{width:clamp(96px,10vw,150px);margin:34px auto;animation:latido5 1.300s ease-in-out infinite}
+@media(max-width:760px){.razon5{grid-template-columns:1fr 1fr;gap:10px}#jardin .razon5 button{border-radius:20px;font-size:15.500px;padding:20px 12px}.cantero5{margin-inline:-14px}.dice5{min-height:7em}}
+
+/* ═════════ Galaxia ═════════ */
+#galaxia.on{position:fixed;inset:0;background:#04010a;overflow:hidden}#galaxia{min-height:0;--tt:"Cormorant Garamond",Georgia,serif;--cu:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif}
+#cosmos5{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#cosmos5:active{cursor:grabbing}
+#galaxia h2{position:absolute;left:0;right:0;top:max(18px,calc(env(safe-area-inset-top) + 8px));font:italic 500 clamp(32px,3.400vw,64px)/1 var(--tt);color:#ffd9e6;pointer-events:none}#galaxia h2 svg{display:inline-block;width:.8em;vertical-align:-.1em;margin-left:.14em}
+.guia5{position:absolute;left:20px;right:20px;top:calc(max(18px,env(safe-area-inset-top) + 8px) + clamp(44px,4.400vw,84px));text-align:center;font:400 clamp(14px,1vw,19px)/1.4 var(--cu);color:#e9c9dc;pointer-events:none;transition:opacity 1s}.guia5.va{opacity:0}
+#galaxia .nav3{position:absolute;left:0;right:0;bottom:0;padding:0 max(16px,2.400vw) max(20px,calc(env(safe-area-inset-bottom) + 8px));pointer-events:none}#galaxia .nav3 button{pointer-events:auto}
+.mensaje5{position:absolute;inset:0;display:grid;place-items:center;background:#04010ac7;padding:20px;z-index:4}
+.mensaje5>div{position:relative;width:min(620px,100%);background:linear-gradient(#3a0a3a,#22062c);border:1px solid #ff8ac266;border-radius:28px;padding:clamp(26px,3vw,46px);font:400 clamp(16px,1.100vw,20px)/1.650 var(--cu);color:#ffe6f0}
+.mensaje5 h3{font:italic 500 clamp(30px,2.700vw,46px)/1.1 var(--tt);color:#ff9cc8;margin:0 34px 14px 0}.mensaje5 p{margin:0 0 .9em}.mensaje5 p:last-child{margin:0;text-align:right;font:italic 500 22px/1.2 var(--tt);color:#ffd9e6}.mensaje5 img{float:right;width:38%;margin:-6px -6px 8px 14px}
+#galaxia .mensaje5 button{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;background:#ffffff1c;color:#fff;display:grid;place-items:center;padding:0;z-index:1}.mensaje5 button svg{width:18px}
+#galaxia.quieto{background:#04010a radial-gradient(60vmin 40vmin at 50% 50%,#ff4f9a66,#0000)}
+</style>
+<div id="intro" hidden><video muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video><b aria-hidden="true"><svg viewBox="-44 -40 88 76"><path d="M0 32C-42 5-46-17-31-29-19-38-5-32 0-19 5-32 19-38 31-29 46-17 42 5 0 32Z"/></svg></b></div>
+<section class="esc r3 on" id="correo" aria-label="Una carta para ti">
+  <picture><source media="(max-aspect-ratio:1/1)" srcset="img/atardecer_v.webp"><img class="fondo" data-fondo="fondoSobre" src="img/atardecer.webp" alt="Dibujo pixelado de los dos sentados en la orilla, abrazados, mirando el atardecer con un corazón rojo encima"></picture>
+  <div id="velo"></div>
+  <div class="buzon"><h1 tabindex="-1" data-a="correo">Te llegó una carta</h1>
+    <div class="toque"><div class="sobre3"><picture><source media="(max-width:760px)" srcset="img/m/s_piso.webp"><img class="piso" src="img/s_piso.webp" alt=""></picture><picture><source media="(max-width:760px)" srcset="img/m/s_atras.webp"><img class="atras" src="img/s_atras.webp" alt=""></picture><picture><source media="(max-width:760px)" srcset="img/m/s_carta.webp"><img class="carta0" src="img/s_carta.webp" alt=""></picture><picture><source media="(max-width:760px)" srcset="img/m/s_frente.webp"><img class="frente" src="img/s_frente.webp" alt=""></picture><div class="firma3" aria-label="Con mucho amor, Rubén Torres"></div><img class="sombra" src="img/s_sombra.webp" alt="">
+      <span class="solapa"><picture><source media="(max-width:760px)" srcset="img/m/s_solapa.webp"><img src="img/s_solapa.webp" alt=""></picture><picture><source media="(max-width:760px)" srcset="img/m/s_solapa_int.webp"><img class="dentro3" src="img/s_solapa_int.webp" alt=""></picture></span><button id="abre" aria-label="Abrir la carta"></button></div></div>
+    <p data-a="toca">Toca el sello para abrirla</p></div>
+</section>
+
+<section class="esc r3" id="historia" aria-label="Nuestra historia">
+  <div class="portada"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/galeria_v.webp"><img class="fondo" data-fondo="fondoPortada" src="img/galeria.webp" alt="" loading="lazy"></picture><h2 class="letrero" tabindex="-1"></h2>
+    <button class="baja" aria-label="Bajar"><svg viewBox="0 0 54 54" class="trazo"><path d="M12 16 27 30 42 16M12 28 27 42 42 28"/></svg></button></div>
+  <div class="tarjeta3">
+    <div class="marco3 llega"></div>
+    <div class="texto3 llega" style="--d:.12s"><svg class="orla trazo dibuja" viewBox="0 0 150 46"><path pathLength="1" d="M4 34C26 20 44 42 62 33 78 25 58 8 50 15 41 24 60 40 75 42 90 40 109 24 100 15 92 8 72 25 88 33 106 42 124 20 146 34"/><path pathLength="1" d="M75 30C62 20 63 9 70 9 74 9 75 13 75 15 75 13 76 9 80 9 87 9 88 20 75 30"/></svg><h2 data-j="titulo"></h2><p data-j="texto"></p></div>
+    <div class="marco3 llega" style="--d:.24s"></div>
+    <svg class="garab trazo" style="left:-4%;bottom:0;width:clamp(84px,11vw,130px)" viewBox="0 0 130 130" aria-hidden="true"></svg>
+    <div class="garab" id="conejos3" style="right:-4%;bottom:6px;width:clamp(96px,12vw,140px);display:flex" aria-hidden="true"></div>
+  </div>
+  <div class="muro3"><picture><source media="(max-width:760px)" srcset="img/m/ladrillo.webp"><img class="fondo" src="img/ladrillo.webp" alt="" loading="lazy"></picture><h2 class="llega" data-p="titulo"></h2>
+    <div class="fotos3"></div></div>
+  <div class="favor3">
+    <svg class="garab trazo" style="left:8%;top:9%;width:clamp(84px,11vw,140px)" viewBox="0 0 150 90" aria-hidden="true"><path d="M44 62C14 42 18 16 34 18 41 18 44 24 44 28 44 24 47 18 54 18 70 16 74 42 44 62ZM106 62C76 42 80 16 96 18 103 18 106 24 106 28 106 24 109 18 116 18 132 16 136 42 106 62Z"/><path d="M36 34v3M50 34v3M39 43q4 4 8 0M98 34v3M112 34v3M101 43q4 4 8 0M64 44Q75 54 86 44M38 58 32 80 26 81M50 58 54 80 60 81M100 58 95 80 89 81M112 58 118 80 124 81M20 38 8 46M130 38 142 46"/><path fill="currentColor" stroke="none" d="M75 22C68 17 69 11 72 11 74 11 75 13 75 14 75 13 76 11 78 11 81 11 82 17 75 22Z"/></svg>
+    <svg class="garab" style="right:8%;top:8%;width:clamp(70px,9vw,112px)" viewBox="0 0 120 104" aria-hidden="true"><g stroke="#fff" stroke-width="2.500"><path fill="#171214" d="M34 24C50 24 55 40 56 58 57 82 50 96 34 96S11 82 12 58C13 40 18 24 34 24ZM86 24C102 24 107 40 108 58 109 82 102 96 86 96S63 82 64 58C65 40 70 24 86 24Z"/></g><path fill="#fff" d="M36 42C44 36 50 44 48 54 52 78 46 90 35 90S20 78 23 54C22 44 28 36 36 42ZM84 42C76 36 70 44 72 54 68 78 74 90 85 90S100 78 97 54C98 44 92 36 84 42Z"/><path fill="#f29a2e" d="M38 52l12 4-12 4ZM82 52l-12 4 12 4ZM24 95h9v5h-9zM37 95h9v5h-9zM76 95h9v5h-9zM89 95h9v5h-9z"/><path fill="#171214" d="M32 47a2.500 2.500 0 1 0 .1 0M44 47a2.500 2.500 0 1 0 .1 0M78 47a2.500 2.500 0 1 0 .1 0M90 47a2.500 2.500 0 1 0 .1 0"/><path fill="#e0243a" d="M60 20C49 12 50 3 55 3 58 3 60 6 60 8 60 6 62 3 65 3 70 3 71 12 60 20Z"/></svg>
+    <h2 class="llega" data-v="titulo"></h2>
+    <div class="tiras3"></div>
+    <p class="te" data-v="pie"></p>
+    <svg class="trazo" style="width:170px;margin:10px auto 0" viewBox="0 0 150 46" aria-hidden="true"><path d="M4 34C26 20 44 42 62 33 78 25 58 8 50 15 41 24 60 40 75 42 90 40 109 24 100 15 92 8 72 25 88 33 106 42 124 20 146 34M75 30C62 20 63 9 70 9 74 9 75 13 75 15 75 13 76 9 80 9 87 9 88 20 75 30"/></svg>
+    <button class="leeme" id="aPapeles"><span>Toca<br>aquí</span><svg class="trazo" viewBox="0 0 60 40"><path d="M4 30C16 8 36 6 52 20M52 20 40 19M52 20 50 8"/></svg><i></i></button>
+  </div>
+</section>
+
+<section class="esc r3" id="papeles" aria-label="Una carta y una caja de recuerdos">
+  <h2 class="rumbo" tabindex="-1" data-r="titulo"></h2>
+  <div class="hojas3"><div class="hoja3"><div class="dentro"><div class="taped" style="position:relative"></div>
+    <img class="pareja3" src="img/nosotros.webp" loading="lazy" alt="Dibujo de los dos vestidos de novios, tomados de la mano"></div></div>
+    <div class="hoja3"><div class="dentro" id="carta3"></div></div></div>
+  <div class="lata3 llega"><button class="mini" id="aDisco" aria-label="Escuchar nuestra canción"></button></div>
+</section>
+
+<section class="esc r3" id="tornamesa" aria-label="Nuestra canción">
+  <div class="plato"><h2 tabindex="-1" data-d="titulo"></h2><div class="vinilo" id="grande"></div>
+    <div class="cinta3"><div class="cab"><div class="hueco"></div><div><span data-c="titulo"></span><small data-c="artista"></small></div></div>
+      <button class="pant" id="pant" aria-label="Reproducir la canción"></button></div>
+    <nav class="nav3" aria-label="Moverte por la página"><button data-ir="papeles"><svg class="trazo" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12 15 20"/></svg>Volver</button><button data-ir="tunel">Ver nuestras fotos<svg class="trazo" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 17 12 9 20"/></svg></button></nav></div>
+</section>
+
+<section class="esc r3" id="tunel" aria-label="Túnel con nuestras fotos">
+  <h2 class="oculto3" tabindex="-1">Nuestras fotos</h2><canvas id="lienzo" aria-hidden="true"></canvas><video id="letra3" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video>
+  <nav class="nav3" aria-label="Moverte por la página"><button data-ir="tornamesa"><svg class="trazo" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12 15 20"/></svg>Volver</button><button data-ir="cierre">Siguiente<svg class="trazo" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 17 12 9 20"/></svg></button></nav>
+</section>
+
+<section class="esc r3" id="cierre" aria-label="Cierre">
+  <div class="portada"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/playa_sola_v.webp"><img class="fondo" data-fondo="fondoCierre" src="img/playa_sola.webp" alt="" loading="lazy"></picture><div class="tinte"></div><h2 class="letrero" tabindex="-1"></h2><button class="masx" data-ir="capitulos">Entra al mar conmigo</button><button class="nav3 solo" data-ir="tunel" aria-label="Volver al túnel de fotos"><svg class="trazo" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12 15 20"/></svg></button></div>
+</section>
+<section class="esc r3" id="capitulos" aria-label="Recorrido de nuestra historia">
+  <div class="luz5" aria-hidden="true"></div><div class="burb5" aria-hidden="true"></div><div class="hondo5" aria-hidden="true"><i></i><b>2025</b></div><canvas id="cohetes5" aria-hidden="true" hidden></canvas>
+  <div class="seccion5 inicio5"><i class="medusa5" style="left:1%;top:16%;width:clamp(62px,9vw,150px)" aria-hidden="true"></i><i class="medusa5" style="right:3%;bottom:9%;width:clamp(50px,7vw,116px);--t:9s;--g:8deg" aria-hidden="true"></i><p class="corona5" data-x="corona"></p><h2 tabindex="-1" data-x="titulo"></h2><p data-x="texto"></p><div class="fila5"><button class="bt5" data-baja="historia5">Empezar el recorrido</button><button class="bt5 claro" data-baja="botella5">Ir directo a la carta</button></div></div>
+  <div class="seccion5" id="historia5"><h2 class="llega" data-x="capitulos"></h2><div class="linea5"><div class="riel" aria-hidden="true"><i></i></div></div></div>
+  <div class="seccion5"><h2 class="llega" data-x="tomas" style="text-align:center"></h2><div class="tomas5"></div></div>
+  <div class="seccion5 hallar5" id="botella5"><h2 class="llega" data-x="botella"></h2><p class="corona5" style="margin-top:16px">Toca la botella</p>
+    <button class="bote5" aria-label="Abrir la carta de la botella"><svg viewBox="0 0 160 280" aria-hidden="true"><defs><linearGradient id="vid5" x1="0" x2="1"><stop offset="0" stop-color="#ffb9d8" stop-opacity=".62"/><stop offset=".45" stop-color="#ff6fb0" stop-opacity=".2"/><stop offset="1" stop-color="#ffd0e4" stop-opacity=".5"/></linearGradient></defs>
+      <g class="corcho5"><path d="M64 12h32l-3 34H67Z" fill="#c98d54" stroke="#8a5527" stroke-width="3" stroke-linejoin="round"/><path d="M68 22h24M68 32h22" stroke="#8a5527" stroke-width="2"/></g>
+      <g class="rollo5"><rect x="58" y="128" width="44" height="104" rx="8" fill="#fff1d6" stroke="#d9b27a" stroke-width="3" transform="rotate(8 80 180)"/><path d="M63 150h34M62 164h34M61 196h34M60 210h34" stroke="#d9b27a" stroke-width="3" transform="rotate(8 80 180)"/><path d="M52 180h54" stroke="#e0305f" stroke-width="8" transform="rotate(8 80 180)"/><use href="#cor" x="68" y="168" width="24" height="21" fill="#e0305f"/></g>
+      <path d="M62 44H98V82C98 98 130 104 130 136V244C130 262 120 270 104 270H56C40 270 30 262 30 244V136C30 104 62 98 62 82Z" fill="url(#vid5)" stroke="#ffc4dd" stroke-width="4" stroke-linejoin="round"/><path d="M60 44h40" stroke="#ffe3ef" stroke-width="8" stroke-linecap="round"/><path d="M42 142V232" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75"/></svg></button>
+    <div class="papel5" hidden></div></div>
+  <div class="seccion5"><h2 class="llega" data-x="uvas"></h2><p class="llega" data-x="uvasTexto" style="max-width:36em;margin:18px 0 0"></p>
+    <div class="doce5"><div class="racimo5"><svg viewBox="0 0 320 90" aria-hidden="true"><path d="M160 70C158 44 166 26 186 8" fill="none" stroke="#8a5a34" stroke-width="9" stroke-linecap="round"/><path d="M160 52C120 62 78 48 62 12 100 2 146 10 160 52Z" fill="#6da455" stroke="#3f6b33" stroke-width="3"/><path d="M160 52C130 42 104 30 82 20" fill="none" stroke="#3f6b33" stroke-width="2.500"/></svg></div><div class="deseo5" aria-live="polite"><small></small><b></b></div></div></div>
+  <div class="sale5"><button class="bt5 claro" data-ir="cierre">Volver</button><button class="bt5" data-ir="jardin">Seguir al jardín</button></div>
+</section>
+
+<section class="esc r3" id="jardin" aria-label="Un jardín para ti">
+  <canvas id="petalos5" aria-hidden="true"></canvas>
+  <div class="seccion5 inicio5"><p class="cinta5" data-y="corona"></p><h2 tabindex="-1" data-y="titulo"></h2><svg class="flor5" viewBox="-44 -44 88 88" aria-hidden="true"></svg></div>
+  <div class="seccion5"><div class="carta5 llega"><div class="ram5" aria-hidden="true"></div><p class="cinta5" style="margin:0 0 10px">de mi corazón</p><h2 data-y="sueno"></h2><div data-y="parrafos"></div><p class="cinta5" data-y="firma"></p></div></div>
+  <div class="seccion5"><p class="cinta5 llega">de las mil que tengo</p><h2 class="llega" data-y="razones"></h2><div class="razon5"></div></div>
+  <div class="seccion5"><h2 class="llega" data-y="cantero"></h2><div class="cantero5"></div><div class="dice5" aria-live="polite"><h3></h3><span></span></div></div>
+  <div class="seccion5"><h2 class="llega" data-y="fotos"></h2><div class="fotos5"></div></div>
+  <div class="seccion5"><p class="cinta5 llega">hoy, mañana y el otro año</p><h2 class="llega" data-y="fin"></h2><svg class="gran5" viewBox="-44 -40 88 76" aria-hidden="true"><use href="#cor" x="-44" y="-40" width="88" height="76" fill="#ff5c86"/><path d="M-26-16q3-9 13-9" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><p style="max-width:34em;margin:0 auto" data-y="finTexto"></p></div>
+  <div class="sale5"><button class="bt5 claro" data-ir="capitulos">Volver</button><button class="bt5" data-ir="galaxia">Entrar a nuestro universo</button></div>
+</section>
+
+<section class="esc r3" id="galaxia" aria-label="Nuestro universo">
+  <canvas id="cosmos5" aria-label="Galaxia con un corazón en el centro, frases y parejas de superhéroes que giran alrededor" role="img"></canvas>
+  <h2 tabindex="-1">Te amo<svg viewBox="-44 -40 88 76" aria-hidden="true"><use href="#cor" x="-44" y="-40" width="88" height="76" fill="#ff3f7f"/></svg></h2>
+  <p class="guia5">Arrastra para girar, acerca con dos dedos y toca el corazón o a los héroes</p>
+  <div class="mensaje5" hidden role="dialog" aria-modal="true" aria-label="Mensaje"></div>
+  <nav class="nav3" aria-label="Moverte por la página"><button data-ir="jardin"><svg class="trazo" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12 15 20"/></svg>Volver</button><button data-ir="prueba">Ahora te toca a ti<svg class="trazo" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 17 12 9 20"/></svg></button></nav>
+</section>
+<div id="hojaz" aria-hidden="true"></div>
+<div id="telon" aria-hidden="true"></div>
+
+
+<!-- 1. Medidor -->
+<style>
+#prueba{-webkit-user-select:none;user-select:none;padding-block:14px;background:var(--claro);text-align:center;justify-items:center;align-content:center;gap:6px}
+#prueba.on{display:grid}
+#prueba h1{color:var(--vino);font-size:clamp(25px,4vw,36px);min-height:1.1em}
+.para{font:clamp(28px,4vw,36px)/1 var(--mano);color:var(--fram)}
+#pct{font:700 clamp(28px,4vw,38px)/1.1 var(--tit);color:var(--fram);font-variant-numeric:tabular-nums}
+#conejo{width:clamp(170px,28vh,250px);z-index:1}
+#medidor{width:min(360px,84vw);touch-action:none;cursor:grab;z-index:1}
+#aguja{transform-origin:200px 200px;transition:transform .12s}
+#nivel{-webkit-appearance:none;appearance:none;width:min(400px,88vw);height:44px;margin:0;background:none;cursor:grab;z-index:1}
+#nivel::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--fram) var(--v,0%),#eeb4bf var(--v,0%))}
+#nivel::-moz-range-track{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--fram) var(--v,0%),#eeb4bf var(--v,0%))}
+#nivel::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-12px;border-radius:50%;background:var(--fram);border:4px solid #fff;box-shadow:0 2px 6px #5d0d2c55}
+#nivel::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--fram);border:4px solid #fff;box-shadow:0 2px 6px #5d0d2c55}
+.pie1{min-height:56px;display:grid;place-items:center;z-index:1}
+.nubes{pointer-events:none;position:absolute;left:0;right:0;bottom:0;width:max(100%,1100px);height:24%}
+.sobre{position:absolute;left:4vw;top:44%;width:clamp(84px,17vw,230px);aspect-ratio:230/210;padding:0;border:0;background:none;cursor:pointer;z-index:2;animation:flota 5s ease-in-out infinite;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.sobre svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.sobre .estela{transition:opacity .4s}.sobre.dicho .estela{opacity:0}
+.vuelo{position:absolute;inset:0;transform-origin:30% 30%;will-change:transform}.ala{animation:aletea 1.4s ease-in-out infinite alternate}.ala.i{transform-origin:28px 40px}.ala.d{transform-origin:112px 40px;--s:-1}.volando .ala{animation-duration:.13s}
+@keyframes aletea{from{transform:rotate(calc(var(--s,1)*-6deg))}to{transform:rotate(calc(var(--s,1)*20deg)) scaleY(.84)}}
+.dice3{position:absolute;left:0;top:56%;width:100%;font:400 clamp(34px,4.600vw,62px)/.92 var(--mano);color:var(--fram);white-space:nowrap;text-align:center;opacity:0}.dicho .dice3{opacity:1}.dice3 span{display:block}
+.guirnalda{position:absolute;top:0;width:clamp(70px,14vw,190px)}
+.guirnalda.i{left:2vw}.guirnalda.d{right:2vw;transform:scaleX(-1)}
+@media(max-width:700px){.sobre{top:9%;left:auto;right:3vw;width:92px}.dice3{left:auto;right:0;width:auto;font-size:29px;text-align:right}.guirnalda.d{display:none}}
+.conejo .oreja{transform-origin:98px 84px;transition:transform .35s cubic-bezier(.3,1.5,.5,1);transform:rotate(var(--o,0deg))}
+.conejo .f,.conejo .b{display:none}
+.conejo[data-e=timido] .timido,.conejo[data-e=llanto] .llanto,.conejo[data-e=triste] .triste,.conejo[data-e=duda] .duda,.conejo[data-e=feliz] .feliz,.conejo[data-e=dicha] .dicha,.conejo[data-e=abrazo] .abrazo{display:block}
+#conejo[data-e=dicha]{animation:salta .5s ease-in-out infinite alternate}
+#conejo[data-e=llanto]{animation:tiembla .22s linear infinite alternate}
+@keyframes salta{to{transform:translateY(-12px)}}@keyframes tiembla{from{transform:translateX(-1.5px)}to{transform:translateX(1.5px)}}
+</style>
+<section class="esc" id="prueba" aria-label="Prueba de amor">
+  <svg class="nubes" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path fill="#fbd9dd" d="M0 90C60 40 150 40 200 90 250 20 390 10 450 84 520 40 610 50 650 100 720 30 860 20 930 88 1000 50 1130 40 1200 100V220H0Z"/><path fill="#f8c6cd" d="M0 150C90 96 190 110 240 156 330 100 470 104 530 160 620 116 740 110 800 162 900 104 1060 104 1200 160V220H0Z"/></svg>
+  <svg class="guirnalda i" viewBox="0 0 190 200" aria-hidden="true"><g stroke="#e58ba0" stroke-width="2.5"><path d="M30 0V74M84 0V124M138 0V52"/></g><use href="#cor" x="8" y="66" width="44" height="38" fill="#e77791"/><use href="#cor" x="54" y="114" width="60" height="52" fill="#bf1f50"/><use href="#cor" x="120" y="44" width="36" height="31" fill="#f2a3b4"/></svg>
+  <svg class="guirnalda d" viewBox="0 0 190 200" aria-hidden="true"><g stroke="#e58ba0" stroke-width="2.5"><path d="M30 0V44M84 0V92M138 0V140"/></g><use href="#cor" x="8" y="36" width="44" height="38" fill="#f2a3b4"/><use href="#cor" x="58" y="84" width="52" height="45" fill="#d5476c"/><use href="#cor" x="116" y="132" width="44" height="38" fill="#e77791"/></svg>
+  <button class="sobre" id="cartero" aria-label="Toca el sobrecito">
+    <svg class="estela" viewBox="0 0 230 210" aria-hidden="true"><path d="M92 100C96 146 130 180 168 188 138 166 124 146 134 132 144 120 162 124 168 142 174 124 192 120 202 132 212 146 198 166 168 188 192 196 212 190 230 176" fill="none" stroke="#c9879a" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round"/></svg>
+    <span class="vuelo"><svg viewBox="0 0 230 210" aria-hidden="true"><g transform="rotate(-10 70 60)" stroke="#5d0d2c" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round">
+      <path class="ala i" d="M20 42C-2 34-6 10 4 2 18 6 30 20 32 36" fill="#fff"/><path class="ala d" d="M120 42C142 34 146 10 136 2 122 6 110 20 108 36" fill="#fff"/>
+      <rect x="16" y="28" width="108" height="72" rx="9" fill="#fff6ea"/><path d="M18 34 70 72 122 34" fill="#fde0e2"/>
+      <use href="#cor" x="56" y="56" width="28" height="24" fill="#bf1f50" stroke="none"/><path d="M46 84q4 5 8 0M86 84q4 5 8 0" fill="none"/></g></svg></span>
+    <b class="dice3" aria-live="polite"></b></button>
+
+  <p class="para">Para <span data-t="nombre">mi amor</span></p>
+  <div id="conejo"></div>
+  <h1 id="pregunta" tabindex="-1" aria-live="polite">¿Cuánto me amas?</h1>
+  <div id="pct">0%</div>
+  <svg id="medidor" viewBox="0 0 400 222" aria-hidden="true"><g id="gajos"></g>
+    <text x="200" y="176" text-anchor="middle" font-family="Meow Script,cursive" font-size="66" fill="#5d0d2c">amor</text>
+    <g id="aguja"><path d="M200 194V46M193 56 200 40 207 56Z" fill="#86092a" stroke="#86092a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g>
+    <circle cx="200" cy="200" r="13" fill="#fff" stroke="#86092a" stroke-width="6"/></svg>
+  <input id="nivel" type="range" min="0" max="100" value="0" aria-label="Cuánto me amas, de 0 a 100">
+  <div class="pie1"><p id="pista">Desliza hasta donde llegue</p><button class="btn lleno" id="aRegalos" hidden>Ver mis sorpresas</button></div>
+</section>
+
+<!-- 2. Regalos -->
+<style>
+#regalos.on{display:grid}
+#regalos{align-content:center;justify-items:center;text-align:center;gap:10px}
+#regalos>p{font-size:19px}
+#cajas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,4vw,64px);width:min(980px,100%);margin-top:clamp(20px,5vh,54px)}
+#cajas button{background:none;border:0;padding:0 0 8px;cursor:pointer;color:var(--vino);font:500 18px/1.3 var(--tit);border-radius:20px}
+#cajas svg{width:100%;transition:transform .25s}
+#cajas button:hover svg{transform:translateY(-6px) rotate(-1.5deg)}
+#cajas button:nth-child(2){margin-top:-14px}
+.tapa{transform-origin:110px 120px}
+.abriendo svg{animation:sacude .45s linear}
+.abriendo .tapa{animation:tapa .55s .4s ease-out forwards}
+@keyframes sacude{20%{transform:rotate(-5deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(3deg)}}
+@keyframes tapa{to{transform:translate(30px,-110px) rotate(28deg);opacity:0}}
+.pie2{min-height:60px;margin-top:14px;display:grid;place-items:center}
+@media(max-width:620px){#cajas{grid-template-columns:1fr 1fr;gap:18px 14px;width:min(360px,100%);margin-top:22px}#cajas button:first-child{grid-column:1/-1;justify-self:center;width:52%}#cajas button:nth-child(2){margin-top:0}}
+</style>
+<section class="esc" id="regalos" aria-labelledby="tRegalos">
+  <h2 id="tRegalos" tabindex="-1">Pasaste la prueba de amor</h2>
+  <p id="subRegalos">Tus sorpresas te están esperando</p>
+  <div id="cajas"></div>
+  <div class="pie2"><button class="btn lleno" id="aFinal" hidden>Falta una última cosa</button></div>
+</section>
+
+<!-- 3. Ramo -->
+<style>
+#ramo.on{display:grid}
+#ramo{justify-items:center;align-content:center;gap:16px;text-align:center}
+.escena{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(16px,3vw,44px);align-items:center;width:min(1120px,100%)}
+#marco{height:min(74vh,700px);width:auto;aspect-ratio:460/650}
+.col{display:grid;gap:clamp(18px,5vh,46px)}
+.nota{position:relative;background:var(--crema);border:2px solid #e9a3ae;border-radius:26px 20px 28px 18px/20px 28px 18px 26px;padding:13px 20px;font:clamp(24px,2.5vw,31px)/1.12 var(--mano);animation:brota .5s backwards;width:fit-content;max-width:100%;text-wrap:balance}
+.nota::after{content:"";position:absolute;bottom:-11px;left:30px;width:18px;height:18px;background:var(--crema);border:solid #e9a3ae;border-width:0 2px 2px 0;transform:skewX(24deg) rotate(45deg)}
+.col.i .nota{justify-self:end}.col.i .nota:nth-child(2){margin-right:26px}.col.d .nota:nth-child(2){margin-left:26px}
+.col.d .nota::after{left:auto;right:30px;transform:skewX(-24deg) rotate(45deg)}
+.lazo{position:absolute;width:clamp(90px,15vw,210px)}.lazo.a{left:-14px;top:-14px;transform:rotate(-28deg)}.lazo.b{right:-14px;bottom:-14px;transform:rotate(152deg)}
+@media(min-width:1180px){.btn.volver{position:absolute;top:26px;right:max(20px,4vw);z-index:3}}
+@media(max-width:899px){.escena{grid-template-columns:1fr 1fr;gap:18px 12px;width:min(560px,100%)}#marco{grid-column:1/-1;grid-row:1;justify-self:center;height:min(56vh,480px)}.col{gap:20px;align-content:start}.col.i .nota,.col.d .nota{justify-self:stretch;width:auto;margin:0;padding:12px 14px;font-size:24px}.lazo.b{display:none}}
+</style>
+<section class="esc" id="ramo" aria-labelledby="tRamo">
+  <svg class="lazo a" viewBox="0 0 200 130" aria-hidden="true"></svg><svg class="lazo b" viewBox="0 0 200 130" aria-hidden="true"></svg>
+  <h2 id="tRamo" tabindex="-1">Tu ramo</h2>
+  <div class="escena"><div class="col i"></div><svg id="marco" viewBox="0 0 460 650" role="img" aria-label="Tú con tu ramo rosado"></svg><div class="col d"></div></div>
+  <button class="btn volver">Volver a los regalos</button>
+</section>
+
+<!-- 4. Foto y canción -->
+<style>
+#recuerdo.on{display:grid}
+#recuerdo{justify-items:center;align-content:center;gap:22px}
+.mesa{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr) minmax(0,1fr);gap:24px;align-items:center;width:min(1120px,100%)}
+.rasgado{position:absolute;inset:-4% 3% -4% 3%;background:#f4b3bd;opacity:.75}
+.vales{position:relative;display:grid;gap:16px;z-index:2}
+.vale{background:#f9dfc6;padding:15px 24px;text-align:center;line-height:1.25;font-size:16px;color:#6d2b2b;-webkit-mask:radial-gradient(circle 11px at 0 50%,#0000 96%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 96%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 50%,#0000 96%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 96%,#000) 100% 0/51% 100% no-repeat}
+.vale b{display:block;font:700 19px/1.2 var(--tit)}
+.vale:nth-child(1){transform:rotate(-5deg)}.vale:nth-child(2){transform:rotate(3deg);background:#f5b5bf;color:var(--vino)}.vale:nth-child(3){transform:rotate(-2deg);background:#c9e8f6;color:#143f55}
+.polaroid{position:relative;background:#fffdf9;padding:16px 16px 0;box-shadow:0 14px 30px #8a2a4433;transform:rotate(-1.5deg);z-index:1}
+#fotos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:3px}
+#fotos::-webkit-scrollbar{display:none}
+#fotos figure{flex:0 0 100%;scroll-snap-align:center;margin:0}
+#fotos img,#fotos svg{width:100%;aspect-ratio:1/1.06;max-height:56vh;object-fit:cover;object-position:50% 34%;overflow:hidden;display:block}
+#fotos figcaption{font:clamp(26px,3vw,34px)/1.1 var(--mano);text-align:center;padding:12px 6px 62px}
+.flecha{position:absolute;top:38%;width:44px;height:44px;border-radius:50%;border:0;background:#fff6eae6;cursor:pointer;display:grid;place-items:center;z-index:2}
+.flecha.a{left:6px}.flecha.s{right:6px}.flecha svg{width:20px}
+#toca{position:relative;z-index:3;margin:-44px auto 0;width:min(390px,92%);background:var(--claro);border-radius:22px;padding:14px 18px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center;box-shadow:0 10px 24px #8a2a4433}
+#toca .disco{width:54px;height:54px}
+#toca b{display:block;font:700 17px/1.2 var(--tit)}#toca small{font-size:14.5px}
+#play{width:54px;height:54px;border-radius:50%;border:0;background:var(--fram);cursor:pointer;display:grid;place-items:center}
+#play svg,#musica svg{width:22px;fill:#fff}
+#avance{grid-column:1/-1;width:100%;height:28px;margin:0;accent-color:var(--fram);cursor:pointer}
+.sonando .disco{animation:gira 4s linear infinite}@keyframes gira{to{transform:rotate(1turn)}}
+#musica{position:fixed;left:14px;top:14px;width:46px;height:46px;border-radius:50%;border:3px solid #fff;background:var(--fram);cursor:pointer;display:grid;place-items:center;z-index:8}
+.flores{position:relative;width:100%;z-index:2}
+@media(max-width:899px){.mesa{grid-template-columns:1fr;width:min(480px,100%);gap:26px}.mesa .centro{order:-1}.flores{display:none}.rasgado{inset:-2% -30% 40%}}
+</style>
+<section class="esc" id="recuerdo" aria-labelledby="tRecuerdo">
+  <h2 id="tRecuerdo" tabindex="-1">Lo nuestro</h2>
+  <div class="mesa"><div class="rasgado"></div>
+    <div class="vales"></div>
+    <div class="centro">
+      <div class="polaroid"><div id="fotos" tabindex="0" role="group" aria-label="Fotos"></div>
+        <button class="flecha a" aria-label="Foto anterior"><svg viewBox="0 0 20 20" fill="none" stroke="#bf1f50" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 6 10l7 7"/></svg></button>
+        <button class="flecha s" aria-label="Foto siguiente"><svg viewBox="0 0 20 20" fill="none" stroke="#bf1f50" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l7 7-7 7"/></svg></button></div>
+      <div id="toca"><svg class="disco" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="29" fill="#5d0d2c"/><g fill="none" stroke="#8c3a57" stroke-width="1.5"><circle cx="30" cy="30" r="23"/><circle cx="30" cy="30" r="18"/></g><circle cx="30" cy="30" r="12" fill="#f2a3b4"/><use href="#cor" x="23" y="24" width="14" height="12" fill="#bf1f50"/></svg>
+        <div><b id="cTitulo"></b><small id="cArtista"></small></div>
+        <button id="play" aria-label="Reproducir"></button>
+        <input id="avance" type="range" min="0" max="1000" value="0" aria-label="Avance de la canción"></div>
+    </div>
+    <svg class="flores" viewBox="0 0 240 420" aria-hidden="true"></svg>
+  </div>
+  <button class="btn volver">Volver a los regalos</button>
+</section>
+<button id="musica" aria-label="Pausar la música" hidden></button>
+
+<!-- 5. Carta -->
+<style>
+#carta.on{display:grid}
+#carta h2{font-size:clamp(28px,5vw,42px)}
+#carta{justify-items:center;align-content:center;gap:16px}
+.pliego{position:relative;width:min(760px,100%)}
+.hoja7{--l:36px;position:relative;background:linear-gradient(90deg,#0000 58px,#e79aa6 58px 60px,#0000 60px),repeating-linear-gradient(#0000 0 calc(var(--l) - 1.5px),#d9bf98 calc(var(--l) - 1.5px) var(--l)),#fbeccd;background-position:0 0,0 9px,0 0;padding:var(--l) 44px calc(var(--l)*2) 80px;font-size:20px;line-height:var(--l);color:#4d1a1f;content-visibility:auto;contain-intrinsic-size:auto 1690px}
+.hoja7+.hoja7{margin-top:18px}.hoja7:last-of-type{padding-bottom:calc(var(--l)*3)}
+.hoja7 p{margin-bottom:var(--l)}.hoja7 p:last-of-type{margin-bottom:0}
+.hoja7 .num7{position:absolute;right:26px;bottom:20px;font:400 26px/1 var(--mano);color:#b4536a}
+.hoja7 .saludo{font:700 24px/var(--l) var(--tit);color:var(--fram);text-wrap:balance}
+.hoja7 .fin{text-align:right;font:400 clamp(29px,7.400vw,38px)/var(--l) var(--mano);color:var(--fram);padding-left:60px}.hoja7 .fin:nth-last-of-type(2){margin-bottom:calc(var(--l)/2)}
+.juntos7{position:relative;display:block;width:clamp(186px,23vw,290px);margin:4px auto -5px;padding:25% 0 0;padding-top:clamp(56px,7vw,88px);border:0;background:none;cursor:pointer;z-index:1;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.juntos7 img{display:block;width:100%;height:auto;image-rendering:pixelated;-webkit-user-drag:none}.juntos7 .co7{position:absolute;left:40%;top:0;width:25%;animation:latido5 1.500s ease-in-out infinite}
+.avance7{position:fixed;left:0;right:0;top:0;height:4px;z-index:7;background:#f6c4cd}.avance7 i{display:block;height:100%;background:var(--fram);transform-origin:0 0;transform:scaleX(0)}
+.regresa7{position:fixed;left:14px;bottom:max(14px,env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;border:2px solid #efb3bd;background:var(--crema);color:var(--fram);display:grid;place-items:center;padding:0 3px 0 0;z-index:7;cursor:pointer}.regresa7 svg{width:22px}.regresa7,#musica{transition:opacity .3s,transform .3s}.baja7 .regresa7,body:has(#carta.on.baja7) #musica{opacity:0;pointer-events:none;transform:scale(.7)}
+.abraza{position:absolute;left:-118px;bottom:-30px;width:210px}
+.rama{position:absolute;right:-96px;top:-10px;width:120px;height:min(92%,540px)}
+@media(max-width:1020px){.rama{display:none}.abraza{left:-14px;bottom:-66px;width:140px}#carta .pliego{margin-bottom:66px}.hoja7:last-of-type{padding-bottom:calc(var(--l)*4)}}
+@media(max-width:620px){#carta{padding-inline:10px}.regresa7{left:auto;right:10px;bottom:auto;top:14px}.hoja7{--l:29px;font-size:17.5px;padding:var(--l) 16px calc(var(--l)*2) 40px;background-image:linear-gradient(90deg,#0000 27px,#e79aa6 27px 29px,#0000 29px),repeating-linear-gradient(#0000 0 calc(var(--l) - 1.5px),#d9bf98 calc(var(--l) - 1.5px) var(--l));contain-intrinsic-size:auto 2200px}.hoja7 .saludo{font-size:21px}.hoja7 .num7{right:16px;bottom:16px}.hoja7 .fin{line-height:calc(var(--l)*1.2)}}
+</style>
+<section class="esc" id="carta" aria-labelledby="tCarta">
+  <div class="avance7" aria-hidden="true"><i></i></div><button class="regresa7 volver" aria-label="Volver a los regalos"><svg class="trazo" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12 15 20"/></svg></button>
+  <h2 id="tCarta" tabindex="-1">Una carta desde mi corazón</h2>
+  <div class="pliego"><button class="juntos7" aria-label="Nosotros dos sentados, abrazados, con un corazón arriba"><img class="co7" src="img/corazon.webp" alt="" loading="lazy"><img src="img/ustedes.webp" width="426" height="440" alt="" loading="lazy"></button><div id="hojas7"></div><div class="abraza"></div><svg class="rama" viewBox="0 0 120 520" aria-hidden="true"></svg></div>
+  <button class="btn volver">Volver a los regalos</button>
+</section>
+
+<!-- 6. Final -->
+<style>
+#final.on{display:grid}
+#final>:not(.nubes){z-index:1}
+#final{justify-items:center;align-content:center;text-align:center;gap:14px}
+.pareja{position:relative;display:flex;justify-content:center;width:min(520px,94vw)}
+.pareja>div{width:54%;margin:0 -5%}
+.pareja .c1{transform:rotate(5deg)}.pareja .c2{transform:rotate(-5deg)}
+.pareja>svg{position:absolute;left:32%;width:36%;bottom:-2%;animation:late 1.1s ease-in-out infinite}
+@keyframes late{0%,40%,100%{transform:none}20%{transform:scale(1.09)}}
+@media(max-width:899px){.esc h2{padding-inline:46px;text-align:center}#final h2{padding:0}}
+#final h2{font-size:clamp(38px,8vw,68px)}#final p{font-size:20px}
+.fila{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:8px}
+</style>
+<section class="esc" id="final" aria-labelledby="tFinal">
+  <svg class="nubes" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path fill="#f8c0c9" d="M0 90C60 40 150 40 200 90 250 20 390 10 450 84 520 40 610 50 650 100 720 30 860 20 930 88 1000 50 1130 40 1200 100V220H0Z"/><path fill="#f3a9b6" d="M0 150C90 96 190 110 240 156 330 100 470 104 530 160 620 116 740 110 800 162 900 104 1060 104 1200 160V220H0Z"/></svg>
+  <div class="pareja"><div class="c1"></div><div class="c2"></div><svg viewBox="-44 -40 88 76" aria-hidden="true"><path d="M0 32C-42 5-46-17-31-29-19-38-5-32 0-19 5-32 19-38 31-29 46-17 42 5 0 32Z" fill="#c71f33" stroke="#5d0d2c" stroke-width="2.6"/><path d="M-30-10C-31-19-24-26-16-25" fill="none" stroke="#f58a98" stroke-width="5" stroke-linecap="round"/></svg></div>
+  <h2 id="tFinal" tabindex="-1">Te amo, <span data-t="nombre">mi amor</span></h2>
+  <p>Mil por ciento, y subiendo.</p>
+  <div class="fila"><button class="btn lleno volver2">Ver los regalos otra vez</button><button class="btn" id="otra">Empezar de nuevo</button></div>
+</section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const nodo=(t,txt,cls)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
+let semilla=7;const azar=()=>(semilla=(semilla*16807)%2147483647)/2147483647;
+
+/* ── Dibujos ─────────────────────────────────────────── */
+const V='#5d0d2c';
+const conejo=(estado,pelo='#e6ab78',somb='#d08f5d',o=0)=>{
+ const ojo=x=>`<ellipse cx="${x}" cy="130" rx="11" ry="13.5" fill="${V}"/><circle cx="${x+4}" cy="125" r="4.4" fill="#fff"/><circle cx="${x-4}" cy="135" r="2.2" fill="#fff"/>`;
+ const oreja=`<g class="oreja"><path d="M80 90C52 50 50-14 72-26 98-34 118 26 116 84Z" fill="${pelo}"/><path d="M87 72C70 42 67-2 77-12 91-10 104 34 104 70Z" fill="#f3a5b2" stroke="none"/></g>`;
+ const pata=(x,y,g)=>`<g transform="translate(${x} ${y}) rotate(${g})"><ellipse rx="15" ry="25" fill="${pelo}"/><path d="M-5-23v8M5-23v8" fill="none" stroke-width="3"/></g>`;
+ return `<svg class="conejo" data-e="${estado}" style="--o:${o}deg" viewBox="-6 -34 272 316" aria-hidden="true"><g stroke="${V}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+ ${oreja}<g transform="matrix(-1 0 0 1 260 0)">${oreja}</g>
+ <path d="M130 176C174 176 188 214 186 246 184 268 160 274 130 274S76 268 74 246C72 214 86 176 130 176Z" fill="${pelo}"/>
+ <ellipse cx="130" cy="240" rx="32" ry="31" fill="#fff3e4" stroke="none"/>
+ <ellipse cx="98" cy="268" rx="24" ry="11" fill="${pelo}"/><ellipse cx="162" cy="268" rx="24" ry="11" fill="${pelo}"/>
+ <path d="M130 60C180 60 214 92 214 134 214 174 178 194 130 194S46 174 46 134C46 92 80 60 130 60Z" fill="${pelo}"/>
+ <path d="M60 164C76 186 104 191 130 191S184 186 200 164C182 180 156 183 130 183S78 180 60 164Z" fill="${somb}" stroke="none"/>
+ <ellipse cx="130" cy="160" rx="36" ry="25" fill="#fff3e4" stroke="none"/>
+ <g fill="#f08a9c" stroke="none" opacity=".75"><ellipse cx="73" cy="156" rx="16" ry="10"/><ellipse cx="187" cy="156" rx="16" ry="10"/></g>
+ <use href="#cor" x="119" y="139" width="22" height="18" fill="#c71f33" stroke="none"/>
+ <g fill="none"><path class="f timido" d="M116 169q7-7 14 0t14 0"/>
+ <g class="f llanto"><path d="M80 114 104 105M180 114 156 105"/><path d="M114 176q16-15 32 0" /></g>
+ <g class="f triste"><path d="M82 112 104 104M178 112 156 104"/><path d="M118 173q12-9 24 0"/></g>
+ <g class="f duda"><path d="M82 110h25M154 100q12-9 24-1"/><path d="M118 171 142 165"/></g>
+ <path class="f feliz" d="M112 163q9 12 18 0 9 12 18 0"/>
+ <g class="f dicha abrazo"><path d="M84 134q13-18 26 0M150 134q13-18 26 0" stroke-width="6"/></g></g>
+ <g class="f dicha abrazo"><path d="M113 163H147C148 184 138 189 130 189S112 184 113 163Z" fill="#86092a"/><path d="M120 180q10-8 20 0-4 8-10 8t-10-8Z" fill="#f08a9c" stroke="none"/></g>
+ <g stroke="none"><g class="f llanto triste feliz">${ojo(97)}${ojo(163)}</g>
+ <g class="f duda">${ojo(97)}${ojo(163)}<path d="M84 114h27v14H84Z" fill="${pelo}"/><path d="M84 128h27" stroke="${V}" stroke-width="4.5"/></g></g>
+ <g class="f llanto" stroke="#4f9fca" stroke-width="3" fill="#9fdaf5"><path d="M86 143C84 172 80 186 74 200 88 206 100 202 106 194 109 178 108 160 108 143Z"/><path d="M174 143C176 172 180 186 186 200 172 206 160 202 154 194 151 178 152 160 152 143Z"/></g>
+ <path class="f triste" d="M80 150C72 162 72 170 80 171S89 162 80 150Z" fill="#9fdaf5" stroke="#4f9fca" stroke-width="3"/>
+ <g class="b llanto triste duda feliz">${pata(82,222,24)}${pata(178,222,-24)}</g>
+ <g class="b dicha">${pata(50,190,-38)}${pata(210,190,38)}</g>
+ <g class="b timido">${pata(98,136,14)}${pata(162,136,-14)}</g>
+ </g></svg>`};
+
+const rosa=(x,y,r,t=0,g=0)=>{const [a,b,c,d]=[['#a01226','#c71f33','#dd3d4b','#6d0718'],['#dd5f82','#ee86a0','#f7abbd','#a32a50']][t],k=r/50;
+ const p=(n,off,cy,rx,ry,f)=>Array.from({length:n},(_,i)=>`<ellipse cy="${cy}" rx="${rx}" ry="${ry}" fill="${f}" transform="rotate(${off+i*360/n})"/>`).join('');
+ return `<g transform="translate(${x} ${y}) rotate(${g}) scale(${k})" stroke="${d}" stroke-width="2.4" stroke-linecap="round">${p(5,0,-25,27,23,a)}${p(5,36,-17,22,18,b)}${p(3,10,-9,18,14,c)}<circle r="13" fill="${b}"/><path d="M-10 3C-12-9 5-14 10-4 13 6 0 13-5 6-9-1 1-6 4 0" fill="none" stroke-width="2.8"/><path d="M-32-22q8-14 22-17M20 30q12-4 16-15" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="3.4"/></g>`};
+const hoja=(x,y,g,k=1)=>`<g transform="translate(${x} ${y}) rotate(${g}) scale(${k})"><path d="M0 0C-24-18-22-50 0-74 22-50 24-18 0 0Z" fill="#5f8d4a" stroke="#2f5327" stroke-width="2.4"/><path d="M0-4V-62M0-22l-10-9M0-22l10-9M0-38l-9-9M0-38l9-9" fill="none" stroke="#a9c98d" stroke-width="2"/></g>`;
+const flor=(x,y,r,g=0)=>`<g transform="translate(${x} ${y}) rotate(${g}) scale(${r/40})">${[0,72,144,216,288].map(a=>`<path transform="rotate(${a})" d="M0-3C-19-12-20-34-7-40L0-34 7-40C20-34 19-12 0-3Z" fill="#fbd9e0" stroke="#d46a87" stroke-width="2"/><path transform="rotate(${a})" d="M0-4C-7-10-6-20 0-24 6-20 7-10 0-4Z" fill="#ee8ba3"/>`).join('')}<g stroke="#bf1f50" stroke-width="1.8">${[20,92,164,236,308].map(a=>`<path transform="rotate(${a})" d="M0 0V-15"/>`).join('')}</g><g fill="#f3c24f">${[20,92,164,236,308].map(a=>`<circle transform="rotate(${a})" cy="-16" r="2.8"/>`).join('')}</g></g>`;
+const lazo=(c1,c2,l,tails=1)=>`<g stroke="${l}" stroke-width="3" stroke-linejoin="round">${tails?`<path d="M92 66C74 90 66 104 48 124L66 118 76 132C92 108 102 88 106 72ZM108 66C126 90 134 104 152 124L134 118 124 132C108 108 98 88 94 72Z" fill="${c2}"/>`:''}
+ <path d="M100 58C78 10 18-4 10 28 4 62 66 78 100 66Z" fill="${c1}"/><path d="M100 58C122 10 182-4 190 28 196 62 134 78 100 66Z" fill="${c1}"/>
+ <path d="M96 60C76 32 40 20 28 32 28 50 66 62 96 62ZM104 60C124 32 160 20 172 32 172 50 134 62 104 62Z" fill="${c2}"/><rect x="85" y="44" width="30" height="30" rx="10" fill="${c1}"/></g>`;
+
+/* Caja de regalo: cerrada con moño, o abierta con lo que trae adentro */
+const dentro=[`${hoja(62,104,-40,.7)}${hoja(158,104,40,.7)}${rosa(78,92,27)}${rosa(142,92,27,1)}${rosa(110,74,30)}`,
+ `<g transform="rotate(-9 110 80)"><rect x="62" y="22" width="96" height="112" rx="3" fill="#fffdf9" stroke="${V}" stroke-width="2.5"/><rect x="70" y="30" width="80" height="64" fill="#a5d8ef"/><path d="M70 94V78Q90 62 110 76T150 70V94Z" fill="#7fae63"/><circle cx="132" cy="46" r="8" fill="#fff0b8"/></g>`,
+ `<g transform="rotate(7 110 80)" stroke="${V}" stroke-width="2.5" stroke-linejoin="round"><rect x="50" y="40" width="120" height="84" rx="6" fill="#fff6ea"/><path d="M52 44 110 88 168 44" fill="#fde0e2"/><use href="#cor" x="94" y="70" width="32" height="28" fill="#bf1f50" stroke="none"/></g>`];
+const caja=(i,abierta)=>`<svg viewBox="0 20 220 240" aria-hidden="true"><ellipse cx="110" cy="240" rx="96" ry="15" fill="#d9788d" opacity=".35"/><g stroke="#2c5d78" stroke-width="2.5" stroke-linejoin="round">
+ ${abierta?`<path d="M28 126 110 94 192 126 110 158Z" fill="#5fa3c4"/></g>${dentro[i]}<g stroke="#2c5d78" stroke-width="2.5" stroke-linejoin="round">`:''}
+ <path d="M28 126 110 158V250L28 214Z" fill="#b5e0f4"/><path d="M192 126 110 158V250L192 214Z" fill="#8cc8e4"/>
+ <g stroke="#b4586f"><path d="M56 137 82 147V238L56 226Z" fill="#f8b2bf"/><path d="M164 137 138 147V238L164 226Z" fill="#ee95a7"/></g>
+ ${abierta?'':`<g class="tapa"><path d="M18 104 110 138V166L18 130Z" fill="#c6e9f8"/><path d="M202 104 110 138V166L202 130Z" fill="#9ad1ea"/><path d="M110 74 202 104 110 138 18 104Z" fill="#dbf2fb"/>
+ <g stroke="#b4586f"><path d="M54 117.3 80 127V154.300L54 144Z" fill="#f8b2bf"/><path d="M166 117.300 140 127V154.300L166 144Z" fill="#ee95a7"/><path d="M54 117.300 80 127 172 97 146 87.300ZM166 117.300 140 127 48 97 74 87.300Z" fill="#fbc6cf"/></g>
+ <g transform="translate(27 38) scale(.83)">${lazo('#f9b9c5','#ec90a4','#a8435f')}</g></g>`}</g></svg>`;
+
+const feston=(w,h,n,m,r)=>{let d=`M0 0`;const a=(dx,dy,k)=>{for(let i=0;i<k;i++)d+=`a${r} ${r} 0 0 1 ${dx/k} ${dy/k}`};a(w,0,n);a(0,h,m);a(-w,0,n);a(0,-h,m);return d+'Z'};
+const ramo=()=>{
+ const rs=[[140,122,37],[204,100,39,1],[264,124,37],[92,164,36,1],[312,166,36],[150,172,39],[210,158,40],[262,180,38,1],[104,216,37],[302,216,37],[158,226,38,1],[212,216,40],[258,238,36],[186,264,34]];
+ const nube=(x,y)=>[[0,0],[14,-9],[-13,-8],[3,-19],[18,6],[-16,7]].map(([a,b])=>`<circle cx="${x+a}" cy="${y+b}" r="6" fill="#fff" stroke="#d9a5ae" stroke-width="1.4"/><circle cx="${x+a}" cy="${y+b}" r="1.8" fill="#f3c24f"/>`).join('');
+ return `<g transform="translate(26 26)"><path d="${feston(408,598,12,17,19)}" fill="#fff" stroke="#e58497" stroke-width="5"/><rect x="12" y="12" width="384" height="574" rx="12" fill="#fff6ea" stroke="#f3b7c1" stroke-width="3"/>
+ <g transform="translate(4 14)">
+ <g stroke="#3f6b33" stroke-width="9" stroke-linecap="round"><path d="M200 430 164 552M200 430 186 560M200 430 212 562M200 430 236 552" fill="none"/></g>
+ <path d="M34 208C50 160 60 134 74 112L110 104 128 70 172 66 204 46 238 66 282 70 296 104 330 112C344 134 354 160 370 208L202 440Z" fill="#d8effa" stroke="#2c5d78" stroke-width="3" stroke-linejoin="round"/>
+ ${hoja(72,176,-62)}${hoja(334,178,62)}${hoja(108,112,-38)}${hoja(300,114,38)}${hoja(172,84,-12)}${hoja(238,86,16)}${hoja(76,226,-88,.9)}${hoja(330,226,88,.9)}
+ ${nube(66,132)}${nube(342,136)}${nube(150,62)}${nube(262,66)}
+ ${rs.map(([x,y,r,t],i)=>rosa(x,y,r,t||0,i*47)).join('')}
+ <g stroke="#2c5d78" stroke-width="3" stroke-linejoin="round"><path d="M30 204C66 262 134 300 224 316L208 442C146 398 66 300 30 204Z" fill="#b5e0f4"/><path d="M374 204C338 264 268 306 172 332L196 442C254 398 338 300 374 204Z" fill="#cbeaf8"/>
+ <path d="M200 428C182 462 154 500 128 528L154 522 166 542 186 524 204 546 222 524 240 542 252 522 278 528C252 500 222 462 204 428Z" fill="#b5e0f4"/></g>
+ <g fill="none" stroke="#6fb2d1" stroke-width="2.500" stroke-linecap="round"><path d="M344 262C308 320 258 380 206 424M300 300C268 340 236 384 204 420M70 272C104 326 150 380 194 420M200 446 188 512M204 446 220 512M196 446 160 508M208 446 248 508"/></g>
+ <g transform="translate(98 366) scale(1.04)">${lazo('#d42a45','#a01226','#5d0718')}</g></g></g>`};
+
+const escenas=[
+ `<rect width="400" height="300" fill="#fcb98f"/><rect width="400" height="110" fill="#f58f9a"/><rect y="70" width="400" height="60" fill="#f9a48f"/><circle cx="236" cy="168" r="44" fill="#fff0b8"/><rect y="170" width="400" height="80" fill="#3f8fae"/><path d="M192 176h88M202 190h68M212 204h48M220 218h32" stroke="#ffe3a0" stroke-width="6" stroke-linecap="round"/><path d="M0 236Q100 216 200 240T400 232V300H0Z" fill="#f2cf9b"/><path d="M0 240Q100 220 200 244T400 236" fill="none" stroke="#fff" stroke-width="6"/><path d="M58 300C66 230 74 180 104 122" fill="none" stroke="#5a3328" stroke-width="12" stroke-linecap="round"/><g fill="#2f6b4c">${[-160,-120,-75,-30,8].map(a=>`<path transform="translate(104 120) rotate(${a})" d="M0 0C24-20 62-18 84 8 58 0 28 4 0 0Z"/>`).join('')}</g>`,
+ `<rect width="400" height="300" fill="#a8d9f2"/><circle cx="330" cy="56" r="30" fill="#fff0b8"/><g fill="#fff"><path d="M40 96c0-20 26-26 36-12 8-20 42-16 42 6 22-2 24 22 4 22H48c-18 0-20-14-8-16Z"/><path d="M220 66c0-14 18-18 26-8 6-14 30-12 30 4 16-2 18 16 2 16h-52c-14 0-14-10-6-12Z"/></g><path d="M0 210Q90 140 200 196T400 170V300H0Z" fill="#8fc173"/><path d="M0 256Q130 190 260 240T400 226V300H0Z" fill="#6da455"/><path d="M250 214C246 180 300 170 296 130" fill="none" stroke="#fff" stroke-width="2.500"/><path d="M296 92 318 116 296 146 274 116Z" fill="#d42a45" stroke="#7c1023" stroke-width="2.500"/><path d="M296 92V146M274 116H318" stroke="#7c1023" stroke-width="2"/><g fill="#fff">${[[50,268],[92,250],[140,274],[196,262],[330,270],[370,252]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5"/><circle cx="${x}" cy="${y}" r="2" fill="#f3c24f"/>`).join('')}</g>`,
+ `<rect width="400" height="300" fill="#34305f"/><rect y="150" width="400" height="150" fill="#5a4684"/><circle cx="296" cy="78" r="38" fill="#fdf0c4"/><circle cx="312" cy="68" r="33" fill="#34305f"/><g fill="#fff">${[[40,40],[92,84],[150,34],[210,70],[60,130],[180,118],[350,140],[246,30],[374,30]].map(([x,y],i)=>`<path transform="translate(${x} ${y}) scale(${i%3?.7:1.1})" d="M0-8 2-2 8 0 2 2 0 8-2 2-8 0-2-2Z"/>`).join('')}</g><path d="M0 232Q110 176 220 222T400 206V300H0Z" fill="#292450"/><g><path d="M150 236h100" stroke="#1a1638" stroke-width="9" stroke-linecap="round"/><path d="M160 236v26M240 236v26" stroke="#1a1638" stroke-width="7"/><path d="M174 234c-4-30 2-38 12-38s15 9 13 38ZM202 234c-2-26 4-34 13-34s15 8 12 34Z" fill="#1a1638"/><circle cx="187" cy="184" r="12" fill="#1a1638"/><circle cx="213" cy="190" r="11" fill="#1a1638"/></g>`];
+
+/* ── Montaje ─────────────────────────────────────────── */
+$$('[data-t=nombre]').forEach(e=>e.textContent=REGALO.nombre);
+$('#conejo').innerHTML=conejo('timido',undefined,undefined,-26);
+const bicho=$('#conejo .conejo');
+$('.abraza').innerHTML=conejo('abrazo',undefined,undefined,-14);
+$('.abraza svg').insertAdjacentHTML('beforeend',`<g stroke="${V}" stroke-width="4.500" stroke-linejoin="round"><path transform="translate(130 232) scale(1.300)" stroke-width="3.500" d="M0 32C-42 5-46-17-31-29-19-38-5-32 0-19 5-32 19-38 31-29 46-17 42 5 0 32Z" fill="#c71f33"/><path d="M92 216C92 206 100 200 108 202" fill="none" stroke="#f58a98" stroke-width="6" stroke-linecap="round"/><ellipse cx="82" cy="236" rx="14" ry="21" transform="rotate(-38 82 236)" fill="#e6ab78"/><ellipse cx="178" cy="236" rx="14" ry="21" transform="rotate(38 178 236)" fill="#e6ab78"/></g>`);
+$('.pareja .c1').innerHTML=conejo('abrazo','#e6ab78','#d08f5d',-10);
+$('.pareja .c2').innerHTML=conejo('abrazo','#a9745c','#8d5b46',-22);
+$('#marco').innerHTML=REGALO.fotoRamo?`<defs><clipPath id="reco"><rect x="24" y="24" width="360" height="550" rx="10"/></clipPath></defs><g transform="translate(26 26)"><path d="${feston(408,598,12,17,19)}" fill="#fff" stroke="#e58497" stroke-width="5"/><rect x="12" y="12" width="384" height="574" rx="12" fill="#fff6ea" stroke="#f3b7c1" stroke-width="3"/><image href="${REGALO.fotoRamo}" x="24" y="24" width="360" height="550" preserveAspectRatio="xMidYMid slice" clip-path="url(#reco)"/><g transform="translate(112 528) scale(.92)">${lazo('#f7aebb','#ea8ca0','#b75570')}</g></g>`:ramo();
+$$('.lazo').forEach(s=>s.innerHTML=lazo('#f7aebb','#ea8ca0','#b75570'));
+REGALO.notas.forEach((n,i)=>{const p=nodo('p',n,'nota');p.style.animationDelay=.3+i*.18+'s';(i%2?$('.col.d'):$('.col.i')).append(p)});
+REGALO.vales.forEach(v=>{const d=nodo('div','Vale por','vale');d.append(nodo('b',v));$('.vales').append(d)});
+$('.flores').innerHTML=`<g fill="none" stroke="#8c6a4e" stroke-width="5" stroke-linecap="round"><path d="M120 420C110 320 150 240 120 130M118 330C80 300 60 270 56 226M128 260C168 236 184 206 190 160"/></g>${hoja(112,360,-60,.7)}${hoja(126,300,60,.7)}${hoja(66,280,-30,.55)}${flor(120,110,54)}${flor(54,206,44,20)}${flor(194,146,46,40)}${flor(150,226,38,10)}${flor(92,300,36,50)}${flor(150,330,30,5)}
+ <g transform="translate(66 60) rotate(-18)" stroke="${V}" stroke-width="2.500" stroke-linejoin="round"><path d="M0 0C-14-44-58-48-54-18-50 4-20 8 0 4ZM0 0C14-44 58-48 54-18 50 4 20 8 0 4Z" fill="#f2849d"/><path d="M0 4C-20 6-38 20-28 36-14 44-2 26 0 12ZM0 4C20 6 38 20 28 36 14 44 2 26 0 12Z" fill="#fbc2cd"/><path d="M0-10V24M0-10C-4-20-10-24-14-26M0-10C4-20 10-24 14-26" fill="none" stroke-width="4" stroke-linecap="round"/></g>`;
+$('.rama').innerHTML=`<path d="M62 0C40 120 84 220 58 340 50 400 60 450 54 510" fill="none" stroke="#8c6a4e" stroke-width="5" stroke-linecap="round"/>${hoja(56,90,-60,.55)}${hoja(70,190,62,.55)}${hoja(62,300,-64,.55)}${hoja(54,420,60,.5)}${flor(58,56,34)}${flor(72,156,40,30)}${flor(64,262,44,12)}${flor(56,368,38,44)}${flor(56,456,28,8)}`;
+
+/* Borde de papel rasgado */
+const rasga=(e,n,p)=>{const a=[];for(let i=0;i<=n;i++)a.push(`${i/n*100}% ${azar()*p}px`);for(let i=1;i<n;i++)a.push(`calc(100% - ${azar()*p}px) ${i/n*100}%`);for(let i=n;i>=0;i--)a.push(`${i/n*100}% calc(100% - ${azar()*p}px)`);for(let i=n-1;i>0;i--)a.push(`${azar()*p}px ${i/n*100}%`);e.style.clipPath=`polygon(${a.join()})`};
+/* la carta se reparte en hojas de tamaño parecido, sin partir ningún párrafo */
+{const caja=$('#hojas7'),ps=(window.CARTA||'').trim().split(/\n\s*\n/).map(t=>t.trim()).filter(Boolean),fin=ps.filter(t=>t.startsWith('**')),cu=ps.filter(t=>!t.startsWith('**')),total=cu.reduce((a,t)=>a+t.length+70,0),n=Math.max(1,Math.round(total/2700)),meta=total/n;let H,va=0,k=0;
+ const abre=()=>{H=nodo('div',null,'hoja7');caja.append(H);k++;if(n>1)H.append(nodo('span',k,'num7'))};abre();
+ cu.forEach(t=>{if(k<n&&va+t.length/2>meta*k)abre();H.append(nodo('p',t.replace(/^#\s*/,''),t.startsWith('#')?'saludo':''));va+=t.length+70});
+ fin.forEach(t=>H.append(nodo('p',t.replace(/\*\*/g,''),'fin')));$$('.hoja7').forEach(h=>rasga(h,34,9))}
+$('.juntos7').onclick=()=>{const r=$('.co7').getBoundingClientRect();corazones(14,r.left+r.width/2,r.top+r.height/2)};
+{let pide=0,ant=0;const b=$('.avance7 i');addEventListener('scroll',()=>{if(pide||!$('#carta').classList.contains('on'))return;pide=requestAnimationFrame(()=>{pide=0;const y=scrollY;if(Math.abs(y-ant)>12||y<60){$('#carta').classList.toggle('baja7',y>ant&&y>=60&&y+innerHeight<document.documentElement.scrollHeight-220);ant=y}b.style.transform=`scaleX(${Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)).toFixed(4)})`})},{passive:true})}
+rasga($('.rasgado'),30,18);
+
+/* ── Escenas ─────────────────────────────────────────── */
+const ir=id=>{if(id==='carta'){$('.avance7 i').style.transform='';$('#carta').classList.remove('baja7')}document.body.classList.toggle('r3on',$('#'+id).classList.contains('r3'));$$('.esc').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0);$('#'+id+' [tabindex="-1"]').focus({preventScroll:true})};
+const corazones=(n,x=innerWidth/2,y=innerHeight/2)=>{if(quieto)return;const cs=['#bf1f50','#e77791','#c71f33','#f2a3b4','#fff'];
+ for(let i=0;i<n;i++){const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.setAttribute('class','vuela');e.innerHTML='<use href="#cor"/>';e.style.cssText=`left:${x-13}px;top:${y-13}px;fill:${cs[i%5]}`;document.body.append(e);
+  const a=Math.random()*6.283,d=90+Math.random()*Math.min(innerWidth,520)*.6,k=.6+Math.random()*1.200;
+  e.animate([{transform:'scale(.2)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d-60}px) scale(${k}) rotate(${Math.random()*80-40}deg)`,opacity:1,offset:.55},{transform:`translate(${Math.cos(a)*d*1.100}px,${Math.sin(a)*d+160}px) scale(${k*.8})`,opacity:0}],{duration:1500+Math.random()*900,easing:'cubic-bezier(.15,.7,.4,1)'}).onfinish=()=>e.remove()}};
+
+/* ── 1. Medidor ──────────────────────────────────────── */
+const pt=(r,g)=>{const a=(g-180)*Math.PI/180;return `${(200+r*Math.cos(a)).toFixed(1)} ${(200+r*Math.sin(a)).toFixed(1)}`};
+$('#gajos').innerHTML=['#f8ccd4','#f2a3b4','#e77791','#d5476c','#b51d46','#86092a'].map((c,i)=>`<path fill="${c}" stroke="#fff" stroke-width="2.500" d="M${pt(182,i*30)}A182 182 0 0 1 ${pt(182,i*30+30)}L${pt(106,i*30+30)}A106 106 0 0 0 ${pt(106,i*30)}Z"/>`).join('')+`<use href="#cor" x="320" y="146" width="36" height="31" fill="#f7abbd"/>`;
+const nivel=$('#nivel');let listo=false;
+const caras=[[0,'timido','¿Cuánto me amas?'],[1,'llanto','¿Nada más eso?'],[20,'triste','Ay, eso dolió…'],[50,'duda','¿La mitad? ¿En serio?'],[70,'feliz','Vas bien, no pares…'],[90,'feliz','¡Ya casi, ya casi!'],[100,'dicha','¡Respuesta correcta!']];
+const pinta=()=>{const v=+nivel.value,[,e,t]=caras.findLast(c=>v>=c[0]);bicho.dataset.e=e;$('#conejo').dataset.e=e;
+ if($('#pregunta').textContent!==t)$('#pregunta').textContent=t;
+ $('#pct').textContent=v+'%';nivel.style.setProperty('--v',v+'%');$('#aguja').style.transform=`rotate(${v*1.8-90}deg)`;
+ bicho.style.setProperty('--o',(v?-138+v*1.36:-26)+'deg');$('#pista').textContent=v?'Sigue, sigue…':'Desliza hasta donde llegue';
+ if(v>=100&&!listo)gana()};
+const gana=()=>{listo=true;nivel.disabled=true;$('#pista').hidden=true;const r=$('#medidor').getBoundingClientRect();corazones(34,r.left+r.width/2,r.top+r.height/2);
+ const t0=performance.now(),dur=quieto?1:1500;const sube=t=>{const k=Math.min(1,(t-t0)/dur);$('#pct').textContent=Math.round(100+900*Math.max(0,k)**2)+'%';if(k<1)requestAnimationFrame(sube);else{$('#aRegalos').hidden=false}};requestAnimationFrame(sube)};
+nivel.addEventListener('input',()=>{if(+nivel.value>=97)nivel.value=100;pinta()});
+const med=$('#medidor');const desde=e=>{if(listo)return;const r=med.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*400-200,y=(e.clientY-r.top)/r.height*222-200;
+ let g=y>0?(x<0?0:180):Math.atan2(y,x)*180/Math.PI+180;let v=Math.round(g/1.8);if(v>=97)v=100;nivel.value=v;pinta()};
+med.addEventListener('pointerdown',e=>{med.setPointerCapture(e.pointerId);desde(e)});
+med.addEventListener('pointermove',e=>{if(med.hasPointerCapture(e.pointerId))desde(e)});
+$('#aRegalos').onclick=()=>{listas();ir('regalos')};
+/* sobrecito: sube, da una vuelta completa, se va y deja el mensaje; luego vuelve a su sitio */
+{const B=$('#cartero'),v=$('#cartero .vuelo'),D=$('#cartero .dice3');let ocupa=false;REGALO.sobrecito.forEach(t=>D.append(nodo('span',t)));
+ const dice=()=>{const ya=B.classList.contains('dicho');B.classList.add('dicho');if(quieto)return;D.animate([{transform:'scale(.3) rotate(-8deg)',opacity:ya?1:0},{transform:'scale(1.12) rotate(2deg)',opacity:1,offset:.55},{transform:'none',opacity:1}],{duration:620,easing:'cubic-bezier(.22,1,.36,1)'});const r=D.getBoundingClientRect();corazones(12,r.left+r.width/2,r.top+r.height/2)};
+ B.onclick=async()=>{if(ocupa)return;if(quieto)return dice();ocupa=true;B.classList.add('volando');
+  const r=B.getBoundingClientRect(),w=r.width,cx=r.left+w*.3,cy=r.top+r.height*.3,s=cx>innerWidth/2?-1:1,R=Math.min(150,Math.max(58,innerWidth*.085)),
+   hay=cy>R*2.6,gx=s*R*1.9,gy=hay?-Math.min(R*1.5,cy-R*1.3):R*.55,K=[],N=54,fx=s*R*3.4,fy=-(cy+w*1.2);
+  /* camino: toma impulso, llega a la vuelta, gira 360° y sale por arriba */
+  const bz=(a,b,c,d,t)=>{const u=1-t;return u*u*u*a+3*u*u*t*b+3*u*t*t*c+t*t*t*d};
+  const P=t=>{if(t<.30){const k=t/.30;return[bz(0,-s*R*.35,gx-s*R*1.2,gx,k),bz(0,R*.5,gy+R,gy+R,k)]}
+   if(t<.72){const a=(t-.30)/.42*2*Math.PI;return[gx+s*Math.sin(a)*R,gy+Math.cos(a)*R]}
+   const k=(t-.72)/.28;return[bz(gx,gx+s*R*.9,fx,fx,k),bz(gy+R,gy+R,gy,fy,k)]};
+  for(let i=0;i<=N;i++){const t=i/N,[x,y]=P(t),[x0,y0]=P(Math.max(0,t-.012)),[x1,y1]=P(Math.min(1,t+.012));let g;
+   if(t<.30)g=Math.atan2(y1-y0,(x1-x0)*s||1e-6)*180/Math.PI*Math.min(1,t/.12)*.55*(t<.2?1:(.30-t)/.10);else if(t<.72)g=-(t-.30)/.42*360;else g=-360+Math.max(-70,Math.atan2(y1-y0,Math.abs(x1-x0)+1e-6)*180/Math.PI)*Math.min(1,(t-.72)/.08);
+   K.push({transform:`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(g*s).toFixed(1)}deg) scale(${(1-.25*t).toFixed(3)})`})}
+  const a=v.animate(K,{duration:2100,easing:'cubic-bezier(.45,.05,.55,.95)',fill:'both'});
+  /* corazoncitos que va soltando */
+  for(const f of [.22,.34,.44,.54,.64,.76])setTimeout(()=>{const b=v.getBoundingClientRect();corazones(3,b.left+b.width/2,b.top+b.height/2)},f*2100);
+  setTimeout(dice,900);await a.finished;await espera(1100);
+  const vuelve=v.animate([{transform:`translate3d(${-s*R*1.5}px,${fy}px,0) rotate(${s*16}deg)`},{transform:'translate3d(0,0,0) rotate(0deg)'}],{duration:1300,easing:RES,fill:'both'});await vuelve.finished;a.cancel();vuelve.cancel();B.classList.remove('volando');ocupa=false}}
+
+/* ── 2. Regalos ──────────────────────────────────────── */
+const abiertos=new Set(),destinos=[['ramo','Para oler'],['recuerdo','Para recordar'],['carta','Para leer']];
+const listas=()=>{$('#cajas').innerHTML=destinos.map(([,t],i)=>`<button data-i="${i}" aria-label="${abiertos.has(i)?'Ver otra vez el regalo':'Abrir regalo'}: ${t}">${caja(i,abiertos.has(i))}${t}</button>`).join('');
+ const f=abiertos.size,todo=f===3;$('#aFinal').hidden=!todo;$('#subRegalos').textContent=todo?'Ya los abriste todos':f?(f===1?'Te faltan dos':'Te falta uno'):'Tus sorpresas te están esperando'};
+let ocupado=false;
+$('#cajas').onclick=e=>{const b=e.target.closest('button');if(!b||ocupado)return;const i=+b.dataset.i,ya=abiertos.has(i);
+ const entra=()=>{ocupado=false;abiertos.add(i);ir(destinos[i][0])};
+ if(ya||quieto)return entra();ocupado=true;b.classList.add('abriendo');const r=b.getBoundingClientRect();setTimeout(()=>corazones(16,r.left+r.width/2,r.top+r.height*.35),450);setTimeout(entra,1050)};
+$$('.volver,.volver2').forEach(b=>b.onclick=()=>{listas();ir('regalos')});
+$('#aFinal').onclick=()=>{ir('final');corazones(50,innerWidth/2,innerHeight*.4)};
+$('#otra').onclick=()=>{$('#cartero').classList.remove('dicho');abiertos.clear();listo=false;nivel.disabled=false;nivel.value=0;$('#pista').hidden=false;$('#aRegalos').hidden=true;pinta();ir('correo');intro()};
+
+/* ── 4. Fotos y canción ──────────────────────────────── */
+const F=$('#fotos');
+REGALO.fotos.forEach((f,i)=>{const g=nodo('figure'),dib=()=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 400 300');s.setAttribute('preserveAspectRatio','xMidYMid slice');s.innerHTML=escenas[i%3];return s};
+ if(f.src){const m=new Image();m.alt=f.pie||'Foto';m.onerror=()=>m.replaceWith(dib());m.src=f.src;g.append(m)}else g.append(dib());
+ g.append(nodo('figcaption',f.pie));F.append(g)});
+const mueve=d=>{const n=REGALO.fotos.length,i=Math.round(F.scrollLeft/F.clientWidth);F.scrollTo({left:((i+d+n)%n)*F.clientWidth,behavior:quieto?'auto':'smooth'})};
+$('.flecha.a').onclick=()=>mueve(-1);$('.flecha.s').onclick=()=>mueve(1);
+F.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();mueve(d)}});
+if(REGALO.fotos.length<2)$$('.flecha').forEach(b=>b.hidden=true);
+
+/* Cajita de música: melodía propia que suena si no hay MP3 */
+const melodia=async()=>{const n=.6,hz=22050,ctx=new OfflineAudioContext(1,hz*48*n,hz);
+ const nota=(t,m,v)=>[[1,1,1.7],[3,.22,.5],[5.400,.06,.2]].forEach(([k,a,d])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=440*2**((m-69)/12)*k;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+d)});
+ const ac={C:[60,64,67],G:[59,62,67],A:[57,64,69],F:[57,60,65],E:[59,64,67]};
+ [['C',[0,76],[1,79],[2,84]],['G',[0,83],[2,79]],['A',[0,81],[1,84],[2,88]],['F',[0,86],[1,84],[2,81]],['C',[0,79],[1,76],[2,79]],['G',[0,74],[2,76]],['F',[0,77],[1,81],[2,79]],['G',[0,74],[1.5,76],[2,77]],['A',[0,76],[1,81],[2,84]],['E',[0,83],[1,79],[2,76]],['F',[0,77],[1,81],[2,84]],['C',[0,79]],['F',[0,81],[1,84],[2,86]],['G',[0,88],[1,86],[2,83]],['C',[0,84],[2,79]],['C',[0,72]]]
+ .forEach(([a,...ns],c)=>{ac[a].forEach((m,i)=>nota((c*3+i)*n+.01,m,.13));ns.forEach(([b,m])=>nota((c*3+b)*n+.01,m,.27))});
+ const d=(await ctx.startRendering()).getChannelData(0),w=new DataView(new ArrayBuffer(44+d.length*2)),s=(o,t)=>[...t].forEach((c,i)=>w.setUint8(o+i,c.charCodeAt(0)));
+ s(0,'RIFF');w.setUint32(4,36+d.length*2,true);s(8,'WAVEfmt ');w.setUint32(16,16,true);w.setUint16(20,1,true);w.setUint16(22,1,true);w.setUint32(24,hz,true);w.setUint32(28,hz*2,true);w.setUint16(32,2,true);w.setUint16(34,16,true);s(36,'data');w.setUint32(40,d.length*2,true);
+ d.forEach((x,i)=>w.setInt16(44+i*2,Math.max(-1,Math.min(1,x))*32767,true));return URL.createObjectURL(new Blob([w],{type:'audio/wav'}))};
+const C=REGALO.cancion,audio=new Audio();audio.preload="none";audio.loop=true;const C2=REGALO.cancionNuestra,otra2=new Audio();otra2.preload='none';otra2.loop=true;otra2.src=C2.archivo;$('#cTitulo').textContent=C2.titulo;$('#cArtista').textContent=C2.artista;
+if(C.archivo)audio.src=C.archivo;else melodia().then(u=>audio.src=u).catch(()=>{$('#cArtista').textContent='Este navegador no pudo crear la melodía'});
+const PAUSA='<svg viewBox="0 0 24 24"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>',TOCA='<svg viewBox="0 0 24 24"><path d="M6 3 21 12 6 21Z"/></svg>';
+const iconos=(b,on)=>{b.innerHTML=on?PAUSA:TOCA;b.setAttribute('aria-label',on?'Pausar la música':'Reproducir la música')};
+const alterna=()=>{if(audio.paused)audio.play().catch(()=>{});else audio.pause()};
+$('#musica').onclick=alterna;iconos($('#musica'),false);iconos($('#play'),false);
+audio.onplay=()=>{iconos($('#musica'),true);$('#musica').hidden=false;otra2.pause()};audio.onpause=()=>iconos($('#musica'),false);
+/* "Lo nuestro" tiene su canción: suena solo con su botón, y al salir vuelve la que venía sonando */
+let volvia=false;$('#play').onclick=()=>{if(otra2.paused){audio.pause();otra2.play().catch(()=>{$('#cArtista').textContent='No se pudo reproducir la canción'})}else otra2.pause()};
+otra2.onplay=()=>{iconos($('#play'),true);$('#toca').classList.add('sonando')};otra2.onpause=()=>{iconos($('#play'),false);$('#toca').classList.remove('sonando')};
+const av=$('#avance');av.oninput=()=>{if(otra2.duration)otra2.currentTime=av.value/1000*otra2.duration};
+otra2.ontimeupdate=()=>{if(otra2.duration)av.value=otra2.currentTime/otra2.duration*1000};
+new MutationObserver(()=>{if($('#recuerdo').classList.contains('on')){otra2.preload='auto';volvia=!audio.paused;audio.pause();$('#musica').hidden=true}else{otra2.pause();if(volvia)audio.play().catch(()=>{});volvia=false;$('#musica').hidden=!audio.played.length&&audio.paused}}).observe($('#recuerdo'),{attributeFilter:['class']});
+
+const RUTA3=`<svg class="ruta trazo" viewBox="0 -14 190 304" aria-hidden="true"><path stroke-width="4" stroke-dasharray="9 10" d="M96 44C70 92 128 92 100 142 70 192 128 200 98 250"/><path fill="currentColor" d="M96 42C80 22 77 14 77 6A19 19 0 0 1 115 6C115 14 112 22 96 42Z"/><path fill="#fff" stroke="none" d="M96 15C86 8 87 0 92 0 95 0 96 3 96 4 96 3 97 0 100 0 105 0 106 8 96 15Z"/><path fill="#b3182a" stroke="none" d="M96 288C70 268 72 246 86 247 93 247 96 253 96 257 96 253 99 247 106 247 120 246 122 268 96 288Z"/></svg>`;
+/* ── 0. Apertura (sobre, recuerdos, carta, caja, disco) ─ */
+const CAJA3=[[57.22, 33.16, 10.88, 15.69, -3], [38.54, 35.13, 20.5, 13.79, 3], [45.74, 66.46, 14.17, 16.2, 2], [64.05, 62.66, 13.41, 15.94, -4]],A=REGALO.apertura,M3=n=>`img/f_${n}.webp`;
+const CHICO=matchMedia('(max-width:760px)').matches?'m/':'';
+const medio=(src,muestra,alt='')=>{const v=/\.(mp4|webm|mov)$/i.test(src||''),e=document.createElement(v?'video':'img');
+ if(v){e.muted=e.loop=e.autoplay=e.playsInline=true;e.setAttribute('playsinline','')}else{e.alt=alt;e.decoding='async';e.loading='lazy'}
+ e.onerror=()=>{const i=new Image();i.src=M3(muestra);i.alt='';e.replaceWith(i)};e.src=src||M3(muestra);return e};
+const hueco=(m,css='')=>{const d=nodo('div',null,'hueco');d.style.cssText=css;d.append(m);return d};
+const capa=f=>{const i=new Image();i.loading='lazy';i.decoding='async';i.alt='';i.className='capa';i.src='img/'+CHICO+f;return i};
+const pola=(f,muestra,g=0)=>{const d=nodo('div',null,'pola');d.style.setProperty('--g',g+'deg');d.append(hueco(medio(f.src,muestra,f.pie)),capa('polaroid.webp'),nodo('div',f.pie||'','pie3'));return d};
+{const f=$('.firma3');f.append(nodo('span',REGALO.sobreFirma[0]),nodo('b',REGALO.sobreFirma[1]))}
+for(const k of ['correo','toca'])$(`[data-a=${k}]`).textContent=A[k];
+$$('[data-fondo]').forEach(i=>{const s=A[i.dataset.fondo],m=i.getAttribute('src');if(s){i.previousElementSibling?.matches('source')&&i.previousElementSibling.remove();i.onerror=()=>{i.onerror=null;i.src=m};i.src=s}});
+$$('.letrero').forEach(h=>{const fin4=!!h.closest('#cierre'),[a,b,c,d4]=fin4?A.cierre:A.titulo;h.classList.toggle('largo',fin4);h.append(nodo('span',a,'l1'));if(A.numero)h.append(nodo('span',A.numero,'n'));
+ h.insertAdjacentHTML('beforeend','<svg class="cz trazo dibuja" viewBox="0 0 60 56" aria-hidden="true"><path pathLength="1" stroke-width="2.500" d="M31 50C10 34 6 16 17 11 26 8 30 18 30 24 32 14 42 4 50 11 58 20 44 38 29 52"/></svg>');
+ h.append(nodo('span',b,'l2'),nodo('span',c,'l3'));if(d4)h.append(nodo('span',d4,'l4'));
+ h.insertAdjacentHTML('beforeend','<svg class="rubrica trazo dibuja" viewBox="0 0 130 70" aria-hidden="true"><path pathLength="1" stroke-width="2" d="M4 58C22 66 44 62 56 52 24 34 24 10 40 9 52 8 56 20 55 28 58 14 72 4 82 12 94 24 72 46 54 54 78 62 104 58 126 46"/></svg>')});
+$('[data-j=titulo]').textContent=A.tarjeta.titulo;$('[data-j=texto]').textContent=A.tarjeta.texto;
+$$('.marco3').forEach((m,i)=>m.append(hueco(medio(A.tarjeta.fotos[i],['rosas','cafe'][i]),'inset:0')));
+/* pareja de palitos */
+const pareja3='<path d="M42 40a15 15 0 1 1-.1 0M88 40a15 15 0 1 1-.1 0"/><path d="M27 52C22 38 32 30 38 34 38 26 50 26 50 34 58 32 62 44 56 52M73 58C66 34 78 28 88 29 102 28 110 38 104 72M73 58 70 70M80 40Q90 46 102 44"/><path d="M37 55v2M47 55v2M38 62q4 4 8 0M83 55v2M93 55v2M84 62q4 4 8 0"/><path d="M42 70V98M42 98 35 122 28 122M42 98 49 122 56 122M42 78 26 92M42 78 65 92M88 70 72 104H104ZM82 104V122H76M94 104V122H100M86 78 65 92M90 78 106 92"/><path fill="#d62a3c" stroke="none" d="M65 24C54 16 55 7 60 7 63 7 65 10 65 12 65 10 67 7 70 7 75 7 76 16 65 24ZM44 16C38 12 39 7 41 7 43 7 44 8 44 10 44 8 45 7 47 7 49 7 50 12 44 16ZM88 14C82 10 83 5 85 5 87 5 88 6 88 8 88 6 89 5 91 5 93 5 94 10 88 14Z"/>';
+$('.tarjeta3 .garab.trazo').innerHTML=pareja3.replace('#d62a3c','#ffb3bd');$('[data-r=titulo]').textContent=A.carta.titulo;
+$('#conejos3').innerHTML=`<div style="width:58%;rotate:7deg">${conejo('abrazo','#e6ab78','#d08f5d',-10)}</div><div style="width:58%;margin-left:-20%;rotate:-7deg">${conejo('abrazo','#a9745c','#8d5b46',-20)}</div>`;
+$('[data-p=titulo]').textContent=A.polaroids.titulo;
+A.polaroids.fotos.forEach((f,i)=>{const p=pola(f,'mar',[-4,3,2,-3,4,-2,2,-4][i%8]);
+ if(f.ancha){p.classList.add('ancha');p.querySelector('.capa').src='img/'+CHICO+'polaroid_a.webp'}const m=p.querySelector('.hueco>img');if(m&&f.centro)m.style.objectPosition=f.centro;
+ p.classList.add('llega');p.style.setProperty('--d',i%6*.06+'s');$('.fotos3').append(p)});
+$('.fotos3 .pola').insertAdjacentHTML('beforeend',RUTA3);
+$('[data-v=titulo]').textContent=A.favorita.titulo;$('[data-v=pie]').textContent=A.favorita.pie;
+/* videos con sonido: al tocar uno se pausa el otro y también la música */
+const cine=[],TIRA={alta:['pelicula2.webp',2,[10.300,53.050],15.500,69,36.700],media:['pelicula3.webp',2,[8.400,52.600],15.100,69.800,39.100],ancha:['pelicula_h.webp',1,[6.600],15.100,69.500,86.800]};
+{let tira,cab=0,tipo;A.favorita.videos.forEach((f,i)=>{const k=TIRA[f.forma]?f.forma:'alta',[img,n,xs,y,h,w]=TIRA[k];
+ if(!tira||tipo!==k||cab===n){tira=nodo('div',null,'peli3 '+k);tipo=k;cab=0;const c=nodo('div',null,'llega');c.append(tira);tira.append(capa(img));tira.style.setProperty('--g',[-2.200,1.300,-1.200,1.600,-1.500,1.100][$$('.peli3').length%6]+'deg');$('.tiras3').append(c)}
+ const x=`left:${xs[cab++]}%;top:${y}%;height:${h}%;width:${w}%`,v=document.createElement('video'),b=nodo('button',null,'ver3');v.playsInline=true;v.setAttribute('playsinline','');v.disablePictureInPicture=true;v.preload='none';v.dataset.portada=f.portada||'';v.src=f.src;cine.push(v);
+ b.style.cssText=x;b.innerHTML='<span></span>';const pinta3=()=>{const va=!v.paused&&!v.ended;b.classList.toggle('va',va);b.firstChild.innerHTML=va?'<svg viewBox="0 0 24 24" style="margin:0"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M6 3 21 12 6 21Z"/></svg>';b.setAttribute('aria-label',(va?'Pausar':'Reproducir')+` el video ${i+1} con sonido`)};
+ let sonaba=false;const carga=on=>b.classList.toggle('carga',on);
+ b.onclick=()=>{if(v.paused||v.ended){cine.forEach(o=>o!==v&&o.pause());sonaba=!audio.paused;audio.pause();v.muted=false;v.volume=1;carga(v.readyState<3);v.play().catch(()=>carga(false))}else v.pause()};
+ for(const e of ['play','pause','ended'])v.addEventListener(e,pinta3);for(const e of ['playing','pause','error'])v.addEventListener(e,()=>carga(false));v.addEventListener('waiting',()=>carga(!v.paused));
+ v.addEventListener('ended',()=>{if(sonaba)audio.play().catch(()=>{});v.currentTime=0});pinta3();tira.prepend(hueco(v,x));tira.append(b)})}
+const portadas=()=>cine.forEach(v=>{if(v.dataset.portada){v.poster=v.dataset.portada;v.dataset.portada=''}});
+audio.addEventListener('play',()=>cine.forEach(v=>v.pause()));
+$('.taped').append(pola({src:A.carta.foto,pie:A.carta.pie},'regalo'));$('.taped').insertAdjacentHTML('beforeend','<div class="washi">'+'<svg viewBox="-44 -40 88 76"><use href="#cor" x="-44" y="-40" width="88" height="76"/></svg>'.repeat(5)+'</div>');
+A.carta.texto.forEach(t=>$('#carta3').append(nodo('p',t)));
+/* si la carta es más larga, la letra se achica sola hasta que quepa en la hoja */
+const cabe=()=>{const c=$('#carta3');if(!c.clientHeight)return;const u=c.parentNode.clientWidth/100;let f=5.4;do{c.style.fontSize=f*u+'px';f-=.1}while(c.scrollHeight>c.clientHeight+2&&f>2.6)};
+addEventListener('resize',cabe);
+CAJA3.forEach(([x,y,w,h,g],i)=>$('.lata3').insertBefore(hueco(medio(A.caja[i],['luces','cafe','velas','rosas'][i]),`left:${x}%;top:${y}%;width:${w}%;height:${h}%;--g:${g}deg`),$('#aDisco')));
+$('.lata3').insertBefore(capa('caja.webp'),$('#aDisco'));
+const vinilo=(caja,aro)=>{const e=nodo('div',null,'etq');e.append(medio(A.disco.foto,'rosas'));caja.append(e,capa('vinilo.webp'),nodo('div',null,'brillo3'));
+ if(aro)caja.insertAdjacentHTML('beforeend',`<svg class="aro" viewBox="0 0 200 200"><path id="aro3" fill="none" d="M100 32a68 68 0 1 1-.1 0"/><text font-family="Tinos,Times New Roman,serif" font-weight="700" font-size="21"><textPath href="#aro3" textLength="415">Escucha nuestra canción ♥ Toca aquí ♥</textPath></text></svg>`)};
+{const d=nodo('div',null,'vinilo');vinilo(d,true);$('#aDisco').append(d)}vinilo($('#grande'));
+$('[data-d=titulo]').textContent=A.disco.titulo;$('[data-c=titulo]').textContent=REGALO.cancion.titulo;$('[data-c=artista]').textContent=REGALO.cancion.artista;
+$('.cinta3 .cab .hueco').append(medio(A.disco.foto,'rosas'));
+{const d=nodo('span',null,'invita5');d.append(nodo('b',A.disco.invita[0]),nodo('i',A.disco.invita[1]));$('#pant').append(d)}$('#pant').insertAdjacentHTML('beforeend','<span class="toca3"></span>');
+const marca=()=>{document.body.classList.toggle('suena',!audio.paused);$('#pant').setAttribute('aria-label',audio.paused?'Reproducir nuestra canción':'Pausar nuestra canción');$('.toca3').innerHTML=audio.paused?'<svg viewBox="0 0 24 24"><path d="M6 3 21 12 6 21Z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>'};
+audio.addEventListener('play',marca);audio.addEventListener('pause',marca);marca();
+$('#pant').onclick=alterna;
+/* sobre: capas renderizadas que mueve la tarjeta gráfica (solo transform y opacity) */
+const res=n=>{const f=t=>1-(1+n*t)*Math.exp(-n*t),k=f(1);return CSS.supports('transition-timing-function','linear(0,1)')?`linear(${Array.from({length:41},(_,i)=>(f(i/40)/k).toFixed(4))})`:'cubic-bezier(.22,1,.36,1)'},RES=res(7.5),espera=ms=>new Promise(r=>setTimeout(r,ms));
+let abriendo=false;
+$('#abre').onclick=async()=>{if(abriendo)return;abriendo=true;const B=$('.buzon'),S=$('.sobre3'),R=S.getBoundingClientRect(),vert=innerHeight>innerWidth,an=[],
+  mueve3=(e,k,o)=>{const a=(typeof e==='string'?$(e):e).animate(k,{fill:'both',easing:RES,...o});an.push(a);return a};
+ const esc=Math.min(innerWidth*(vert?.9:.5),innerHeight*(vert?.5:.86))/R.width,dx=innerWidth/2-(R.left+R.width/2),dy=innerHeight*(vert?.60:.64)-(R.top+R.height/2);
+ if(quieto){ir('historia');abriendo=false;return}
+ mueve3('.buzon h1',[{opacity:1},{opacity:0}],{duration:180,easing:'ease-out'});mueve3('.buzon p',[{opacity:1},{opacity:0}],{duration:180,easing:'ease-out'});
+ mueve3('#velo',[{opacity:0},{opacity:.42}],{duration:420,easing:'ease-out'});
+ mueve3(S,[{transform:'translate3d(0,0,0) scale(1)'},{transform:`translate3d(${dx}px,${dy}px,0) scale(${esc})`}],{duration:760});
+ mueve3('.sobre3 .sombra',[{opacity:1},{opacity:0}],{duration:200,delay:60,easing:'ease-out'});
+ mueve3('.sobre3 .solapa',[{transform:'translateZ(3px) rotateX(0deg)'},{transform:'translateZ(-3px) rotateX(180deg)'}],{duration:460,delay:90,easing:'cubic-bezier(.5,.05,.2,1)'});
+ mueve3('.sobre3 .carta0',[{transform:'translate3d(0,0,1px)'},{transform:'translate3d(0,-64%,1px)'}],{duration:620,delay:400});
+ await espera(860);
+ /* la carta crece hasta ser la siguiente pantalla */
+ const r=$('.sobre3 .carta0').getBoundingClientRect(),z=$('#hojaz');z.style.width=r.width+'px';z.style.height=r.height+'px';const k=Math.max(innerWidth/r.width,innerHeight/r.height)*1.06;
+ z.animate([{opacity:0},{opacity:1}],{duration:130,fill:'both',easing:'ease-out'});
+ await z.animate([{transform:`translate3d(${r.left}px,${r.top}px,0) scale(1)`},{transform:`translate3d(${(innerWidth-r.width*k)/2}px,${(innerHeight-r.height*k)/2}px,0) scale(${k})`}],{duration:460,fill:'both',easing:'cubic-bezier(.4,0,.1,1)'}).finished;
+ ir('historia');await z.animate([{opacity:1},{opacity:0}],{duration:420,fill:'both',easing:'ease-out'}).finished;z.getAnimations().forEach(a=>a.cancel());an.forEach(a=>a.cancel());abriendo=false};
+$('.baja').onclick=()=>$('.tarjeta3').scrollIntoView({behavior:quieto?'auto':'smooth'});
+$('#aPapeles').onclick=()=>{cine.forEach(v=>v.pause());ir('papeles');cabe();document.fonts?.ready.then(cabe)};
+/* canción: suena al tocar el disco, se ve su video, y a los segundos indicados se abre el túnel de fotos */
+const clip3=document.createElement('video');clip3.className='clip3';clip3.muted=clip3.loop=clip3.playsInline=true;clip3.setAttribute('playsinline','');clip3.setAttribute('muted','');clip3.preload='none';clip3.tabIndex=-1;clip3.disablePictureInPicture=true;if(A.disco.video){clip3.src=A.disco.video;$('.toca3').before(clip3)}
+const en3=id=>$('#'+id).classList.contains('on');let sola=false,visto=0,reloj3=0,cambia3=false;
+const proyecta=()=>{const P=$('#pant');if(!A.disco.video||!en3('tornamesa')||audio.paused){clip3.pause();P.classList.remove('va');return}
+ const pon=()=>{if(clip3.duration)clip3.currentTime=audio.currentTime%clip3.duration};if(clip3.readyState)pon();else clip3.addEventListener('loadedmetadata',pon,{once:true});P.classList.add('va');clip3.play().then(()=>P.classList.add('visto')).catch(()=>{})};
+audio.addEventListener('play',proyecta);audio.addEventListener('pause',()=>{proyecta();$('#pant').classList.remove('visto')});
+/* la letra en el centro del túnel, al compás de la canción */
+const letra3=$('#letra3');if(A.disco.video)letra3.src=A.disco.video;letra3.muted=true;letra3.disablePictureInPicture=true;
+const canta=()=>{if(!A.disco.video||!en3('tunel')||audio.paused){letra3.pause();letra3.classList.remove('ya');return}
+ const pon=()=>{if(letra3.duration)letra3.currentTime=audio.currentTime%letra3.duration};if(letra3.readyState)pon();else letra3.addEventListener('loadedmetadata',pon,{once:true});letra3.play().then(()=>letra3.classList.add('ya')).catch(()=>{})};
+audio.addEventListener('play',canta);audio.addEventListener('pause',canta);new MutationObserver(canta).observe($('#tunel'),{attributeFilter:['class']});
+/* si el video y la canción se separan, se vuelven a juntar */
+let junta=0;audio.addEventListener('timeupdate',()=>{const n=performance.now();if(n-junta<1800)return;for(const v of [clip3,letra3])if(!v.paused&&v.duration){const d=Math.abs(v.currentTime-audio.currentTime%v.duration);if(d>.22&&d<v.duration-.5){junta=n;v.currentTime=audio.currentTime%v.duration}}});
+/* en internet la letra se baja completa antes, así siempre puede ir al segundo exacto */
+let bajada=false;const trae=async()=>{if(bajada||!A.disco.video||!location.protocol.startsWith('http'))return;bajada=true;try{const r=await fetch(A.disco.video);if(!r.ok)return;const u=URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:'video/mp4'}));for(const v of [clip3,letra3])if(v.paused){v.addEventListener('error',()=>v.src=A.disco.video,{once:true});v.src=u}}catch{}};
+const pasa=async id=>{if(cambia3)return;cambia3=true;sola=false;const t=$('#telon');if(quieto){ir(id);cambia3=false;return}
+ await t.animate([{opacity:0},{opacity:1}],{duration:340,easing:'ease-in',fill:'both'}).finished;ir(id);if(id==='papeles')cabe();cambia3=false;
+ t.animate([{opacity:1},{opacity:0}],{duration:560,easing:'ease-out',fill:'both'})};
+audio.addEventListener('timeupdate',()=>{const n=performance.now(),d=Math.min(600,n-reloj3);reloj3=n;if(!sola||audio.paused||!en3('tornamesa'))return;visto+=d/1000;if(visto>=A.disco.segundos)pasa('tunel')});
+$('#aDisco').onclick=()=>{visto=0;sola=true;reloj3=performance.now();ir('tornamesa');proyecta()};
+$('#grande').onclick=()=>$('#pant').click();
+$$('[data-ir]').forEach(b=>b.onclick=()=>{if(b.dataset.ir==='tunel'&&en3('tornamesa')&&audio.paused)audio.play().catch(()=>{});pasa(b.dataset.ir).then(()=>b.dataset.ir==='prueba'&&corazones(26))});
+/* ── Túnel de fotos: lo dibuja la tarjeta gráfica en vivo, sin video ─ */
+const tunel3=(()=>{
+ const L=$('#lienzo');let NF=0;
+ let gl,prog,u={},listo=0,pidio=false,roto=false,corre=0,va=0,ult=0,esc=1,lento=0,cuadros=0;
+ const VS=`#version 300 es
+in vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
+ const FS=()=>`#version 300 es
+precision highp float;precision highp sampler2DArray;
+uniform vec2 R;uniform float t;uniform float luz;uniform sampler2DArray F;out vec4 o;
+const float N=6.,U=${NF}.,PI=3.14159265,LV=2.*PI/6./1.26;
+float h1(float n){return fract(sin(n*127.1+3.7)*43758.5453);}
+void main(){
+ bool vert=R.y>R.x;float k=vert?R.x*1.18:R.y;
+ vec2 q=(gl_FragCoord.xy-vec2(R.x*.5,R.y*.5))/k;
+ float r=.022*sin(t*.42);q=mat2(cos(r),-sin(r),sin(r),cos(r))*q;
+ vec3 d=normalize(vec3(q,vert?.60:.56));
+ vec2 c=vec2(.05*sin(t*.31),-.30+.03*sin(t*.23));
+ float a=dot(d.xy,d.xy),b=dot(c,d.xy),s=(-b+sqrt(max(b*b-a*(dot(c,c)-1.),0.)))/max(a,1e-5);
+ vec3 H=vec3(c+s*d.xy,s*d.z);
+ vec3 gx=dFdx(H),gy=dFdy(H);
+ float ang=atan(H.x,-H.y)/(2.*PI)*N+.5;            /* columna 0 = piso */
+ float col=mod(floor(ang),N),fu=fract(ang)-.5;
+ /* las filas van escalonadas y numeradas por profundidad: mientras se distinguen, ninguna foto aparece dos veces */
+ float esc=mod(col*2.+floor(col/3.),6.);
+ float z=H.z+t*.50+esc/6.*LV,fila=floor(z/LV),ini=fila*LV,largo=LV,w=z,capa=mod(fila*6.-esc,U),id=fila*6.-esc;
+ vec2 g=vec2(fu,(w-ini)/largo-.5);                 /* -.5 a .5 dentro del cuadro */
+ float A=2.*PI/N;vec2 m=vec2(A,largo);
+ /* cada foto aparece sola, como luces que se prenden */
+ float na=h1(mod(id,997.))*1.5+.1,ap=clamp((t-na)/.42,0.,1.);ap=1.-pow(1.-ap,3.);
+ vec2 med=m*.5-.014;med*=mix(.72,1.,ap);
+ vec2 e=abs(g*m)-(med-.060);float dist=length(max(e,0.))+min(max(e.x,e.y),0.)-.060;
+ vec2 tg=normalize(vec2(-H.y,H.x));
+ vec2 dU=vec2(dot(gx.xy,tg),dot(gy.xy,tg)),dV=vec2(gx.z,gy.z);
+ vec2 dir=e.x>e.y?vec2(1.,0.):vec2(0.,1.);if(e.x>0.&&e.y>0.)dir=normalize(e);
+ float an2=length(dU*dir.x)+length(dV*dir.y)+1e-5;
+ float masc=(1.-smoothstep(-an2*.7,an2*.7,dist))*ap;
+ bool piso=abs(col>N*.5?col-N:col)<1.5;            /* abajo se voltean para verlas derechas */
+ float sg=piso?1.:-1.;
+ vec2 st=vec2(.5+sg*g.x,piso?.5-g.y:.5+g.y);
+ vec2 Gx=vec2(sg*dU.x/m.x,(piso?-1.:1.)*dV.x/m.y),Gy=vec2(sg*dU.y/m.x,(piso?-1.:1.)*dV.y/m.y);
+ float prof=H.z,lejos=smoothstep(2.9,3.8,prof);   /* al fondo ya son solo luces de colores */
+ vec3 f=textureGrad(F,vec3(st,capa),Gx*.8+vec2(lejos*.42,0.),Gy*.8+vec2(0.,lejos*.42)).rgb;
+ float lum=dot(f,vec3(.3,.59,.11));
+ f=mix(mix(vec3(lum),f,.45)*vec3(.70,.56,.62),mix(vec3(lum),f,1.12),luz);
+ float sombra=exp(-max(prof-1.6,0.)*.20)*(1.-smoothstep(4.5,11.,prof));
+ float onda=.30*exp(-pow((prof-mod(t*5.,20.)+2.)/1.2,2.))*luz;
+ float borde=1.-.30*smoothstep(-.10,.0,dist);
+ vec3 fondo=mix(vec3(.050,.012,.028),vec3(.16,.03,.07),luz*.7)*sombra;
+ vec3 x=mix(fondo,f*borde*(sombra*(1.10+onda)),masc);
+ float rq=length(q*vec2(1.,vert?1.:1.08));x*=mix(1.,smoothstep(vert?.22:.19,vert?.56:.50,rq),.95);
+ vec2 v=gl_FragCoord.xy/R-.5;x*=1.-dot(v,v)*.62;
+ o=vec4(x,1.);
+}`;
+ const arma=()=>{gl=L.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'high-performance'});if(!gl)return false;
+  const so=(k,s)=>{const x=gl.createShader(k);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));return x};
+  prog=gl.createProgram();gl.attachShader(prog,so(gl.VERTEX_SHADER,VS));gl.attachShader(prog,so(gl.FRAGMENT_SHADER,FS()));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const p=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,2,gl.FLOAT,false,0,0);
+  for(const n of ['R','t','luz'])u[n]=gl.getUniformLocation(prog,n);return true};
+ const imagen=s=>new Promise((si,no)=>{const i=new Image();i.onload=()=>si(i);i.onerror=no;i.src=s});
+ /* las fotos vienen dentro de fotos/tunel.js: así funciona igual en internet y abriendo la carpeta */
+ const copias=()=>new Promise(si=>{const s=document.createElement('script');s.src='fotos/tunel.js';s.onload=()=>si(window.TUNEL||[]);s.onerror=()=>si([]);document.head.append(s)});
+ const prepara=async()=>{if(pidio)return;pidio=true;try{const orden=await copias();NF=orden.length;if(!NF)throw Error('sin fotos');if(!arma())throw Error('sin WebGL2');
+   const S=CHICO?512:640,niv=Math.floor(Math.log2(S)),cv=document.createElement('canvas');cv.width=cv.height=S;const x=cv.getContext('2d');
+   gl.bindTexture(gl.TEXTURE_2D_ARRAY,gl.createTexture());gl.texStorage3D(gl.TEXTURE_2D_ARRAY,niv+1,gl.RGBA8,S,S,orden.length);
+   gl.texParameteri(gl.TEXTURE_2D_ARRAY,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D_ARRAY,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D_ARRAY,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+   const af=gl.getExtension('EXT_texture_filter_anisotropic');if(af)gl.texParameterf(gl.TEXTURE_2D_ARRAY,af.TEXTURE_MAX_ANISOTROPY_EXT,CHICO?4:8);
+   for(let n=0;n<orden.length;n++){x.drawImage(await imagen(orden[n]),0,0,S,S);gl.texSubImage3D(gl.TEXTURE_2D_ARRAY,0,0,0,n,S,S,1,gl.RGBA,gl.UNSIGNED_BYTE,cv);await espera(45)}
+   gl.generateMipmap(gl.TEXTURE_2D_ARRAY);listo=1;mide();pinta3d(0)}catch(e){console.warn('túnel en foto:',e.message);cae()}};
+ const mide=()=>{const d=Math.min(devicePixelRatio||1,CHICO?2:1.25)*esc,w=Math.round((L.clientWidth||innerWidth)*d),h=Math.round((L.clientHeight||innerHeight)*d);if(L.width!==w||L.height!==h){L.width=w;L.height=h}};
+ const cae=()=>{listo=0;roto=true;$('#tunel').classList.add('quieto')};
+ const suave=x=>x*x*(3-2*x);
+ const pinta3d=t=>{gl.viewport(0,0,L.width,L.height);gl.uniform2f(u.R,L.width,L.height);gl.uniform1f(u.t,t);gl.uniform1f(u.luz,suave(Math.min(1,Math.max(0,(t-1.7)/.7))));gl.drawArrays(gl.TRIANGLES,0,3)};
+ const paso=n=>{if(!corre)return;corre=requestAnimationFrame(paso);if(!listo||document.hidden){ult=0;return}
+  const dt=ult?n-ult:16;ult=n;va+=Math.min(dt,250)/1000;
+  if(quieto){if(cuadros++)return;pinta3d(6);return}
+  /* si el equipo no alcanza, baja la resolución sin que se note; si ni así puede, deja la foto fija */
+  if(++cuadros>15){lento=Math.max(0,lento+(dt>90?4:dt>24?1:-.5));if(lento>14){lento=0;if(esc>.4){esc*=.78;mide()}else if(dt>140)return cae()}}
+  pinta3d(va)};
+ addEventListener('resize',()=>{if(listo){mide();if(!corre)pinta3d(0)}});
+ L.addEventListener('webglcontextlost',e=>{e.preventDefault();cae()});
+ return {prepara,entra:()=>{prepara();va=0;ult=0;cuadros=0;lento=0;if(!corre)corre=requestAnimationFrame(paso)},sale:()=>{cancelAnimationFrame(corre);corre=0},_v:t=>{mide();pinta3d(t)},get estado(){return{listo,roto,esc,cuadros}}};
+})();
+new MutationObserver(m=>{for(const x of m){const on=x.target.classList.contains('on');if(x.target.id==='tunel')on?tunel3.entra():tunel3.sale()}}).observe($('#tunel'),{attributeFilter:['class']});
+new MutationObserver(proyecta).observe($('#tornamesa'),{attributeFilter:['class']});
+/* ═════════ Escenas nuevas: recorrido, jardín y galaxia ═════════ */
+const RC=REGALO.recorrido,JD=REGALO.jardin,GX=REGALO.galaxia;
+/* título en dos renglones: el segundo va en cursiva de color */
+const doble=(sel,[a,b])=>{const h=$(sel);h.append(a+' ',nodo('em',b))};
+/* corazones que cuelgan: se mecen como péndulos; al tocarlos rebotan y sueltan corazoncitos */
+$$('.guirnalda').forEach((g,n)=>{const d=n?[[30,44,8,36,44,38,'#f2a3b4'],[84,92,58,84,52,45,'#d5476c'],[138,140,116,132,44,38,'#e77791']]:[[30,74,8,66,44,38,'#e77791'],[84,124,54,114,60,52,'#bf1f50'],[138,52,120,44,36,31,'#f2a3b4']];
+ g.removeAttribute('aria-hidden');g.innerHTML=d.map(([x,l,hx,hy,w,h,f],i)=>`<g class="pen5" style="transform-origin:${x}px -6px;--a:${[7,5,9][i]-n}deg;--t:${(1.25+Math.sqrt(l)*.19).toFixed(2)}s;--r:-${(i*.9+n*.5).toFixed(1)}s"><g class="rebota5"><path d="M${x}-90V${l}" stroke="#e58ba0" stroke-width="2.5"/><g class="late5"><use href="#cor" x="${hx}" y="${hy}" width="${w}" height="${h}" fill="${f}"/><path d="M${hx+w*.22} ${hy+h*.3}q${w*.05}-${h*.14} ${w*.17}-${h*.14}" stroke="#fff" stroke-opacity=".75" stroke-width="3" stroke-linecap="round" fill="none"/></g><rect class="toque5" x="${hx-8}" y="${hy-14}" width="${w+16}" height="${h+28}"/></g></g>`).join('');
+ g.querySelectorAll('.pen5').forEach(p=>p.onclick=()=>{const b=p.querySelector('.rebota5'),r=p.querySelector('use').getBoundingClientRect();corazones(9,r.left+r.width/2,r.top+r.height/2);if(quieto)return;
+  b.animate([{transform:'translateY(0)'},{transform:'translateY(34px)',offset:.16},{transform:'translateY(-20px)',offset:.36},{transform:'translateY(11px)',offset:.56},{transform:'translateY(-5px)',offset:.76},{transform:'translateY(0)'}],{duration:1150,easing:'ease-in-out'})})});
+
+/* ── Recorrido ── */
+$('[data-x=corona]').textContent=RC.corona;$('[data-x=texto]').textContent=RC.texto;$('[data-x=uvasTexto]').textContent=RC.uvasTexto;
+doble('[data-x=titulo]',RC.titulo);doble('[data-x=capitulos]',RC.capitulos);doble('[data-x=tomas]',RC.tomas);doble('[data-x=botella]',RC.botella);doble('[data-x=uvas]',RC.uvas);
+/* medusas con cabeza de corazón */
+$$('.medusa5').forEach((m,i)=>{const[a,b,l]=i?['#ffd98a','#ffb25c','#fff3cf']:['#ff9fcb','#ff5fa8','#ffe3f0'];m.innerHTML=`<svg viewBox="-50 -46 100 150"><g fill="none" stroke="${b}" stroke-width="3.4" stroke-linecap="round" opacity=".8"><path d="M-22 14C-32 34-12 48-24 74-28 84-22 92-26 100"/><path d="M-8 24C-18 44 2 58-8 84"/><path d="M8 24C18 44-2 58 8 90"/><path d="M22 14C32 34 12 48 24 70 28 80 22 86 24 94"/></g><use href="#cor" x="-44" y="-40" width="88" height="76" fill="${a}" opacity=".93"/><path d="M-28-10q2-15 15-17" stroke="${l}" stroke-width="5" stroke-linecap="round" fill="none"/><g fill="#6a0f3d"><circle cx="-11" cy="2" r="3.2"/><circle cx="11" cy="2" r="3.2"/></g><path d="M-4 7q4 4 8 0" stroke="#6a0f3d" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>`});
+const pereza=(src,alt)=>{const i=new Image();i.loading='lazy';i.decoding='async';i.alt=alt||'';i.src=src;return i};
+$('.burb5').innerHTML=Array.from({length:CHICO?11:20},()=>{const t=6+azar()*26;return `<i style="left:${(azar()*100).toFixed(1)}%;width:${t.toFixed(0)}px;height:${t.toFixed(0)}px;--x:${(azar()*90-45).toFixed(0)}px;animation-duration:${(11+azar()*15).toFixed(1)}s;animation-delay:-${(azar()*24).toFixed(1)}s"></i>`}).join('');
+RC.historia.forEach((c,i)=>{const d=nodo('div',null,'cap5 llega'),f=nodo('div',null,'ft5'),t=nodo('div');d.dataset.n=i+1;f.append(pereza(c.foto,c.nombre));t.append(nodo('small',['Capítulo uno','Capítulo dos','Capítulo tres','Capítulo cuatro','Capítulo cinco','Capítulo seis'][i]||'Capítulo '+(i+1)),nodo('h3',c.nombre),nodo('p',c.texto));d.append(f,t);$('.linea5').append(d)});
+const visor=src=>{const v=nodo('div',null,'visor5'),i=new Image();i.src=src;i.alt='Foto en grande';v.append(i);v.onclick=()=>v.remove();$('#capitulos').append(v);const esc=e=>{if(e.key==='Escape'){v.remove();removeEventListener('keydown',esc)}};addEventListener('keydown',esc);if(!quieto){v.animate([{opacity:0},{opacity:1}],{duration:220});i.animate([{transform:'scale(.86)'},{transform:'none'}],{duration:420,easing:RES})}};
+RC.fotos.forEach((s,i)=>{const b=nodo('button',null,'llega');b.style.setProperty('--d',i%4*.07+'s');b.setAttribute('aria-label','Ver foto '+(i+1)+' en grande');b.append(pereza(s));b.onclick=()=>visor(s);$('.tomas5').append(b)});
+$$('[data-baja]').forEach(b=>b.onclick=()=>$('#'+b.dataset.baja).scrollIntoView({behavior:quieto?'auto':'smooth'}));
+/* botella: salta el corcho, sale la carta y se escribe sola */
+$('.bote5').onclick=async()=>{const p=$('.papel5'),B=$('.bote5');if(!p.hidden)return;if(!quieto){B.style.animationPlayState='paused';
+  $('.corcho5').animate([{transform:'none'},{transform:'translate(4px,-20px) rotate(6deg)',offset:.25},{transform:'translate(70px,-170px) rotate(230deg)',opacity:1,offset:.7},{transform:'translate(96px,-90px) rotate(330deg)',opacity:0}],{duration:900,easing:'ease-out',fill:'forwards'});
+  const r=B.getBoundingClientRect();setTimeout(()=>corazones(14,r.left+r.width/2,r.top+10),180);
+  await $('.rollo5').animate([{transform:'none',opacity:1},{transform:'translateY(-150px) scale(.8)',opacity:1,offset:.75},{transform:'translateY(-190px) scale(.9)',opacity:0}],{duration:900,delay:260,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'}).finished;B.style.animationPlayState=''}
+ const C6=RC.carta;let n=0;const pal=(e,t)=>t.split(' ').forEach((w,i)=>{const s=nodo('span',w);s.style.setProperty('--i',n++);e.append(i?' ':'',s)});
+ const h=nodo('h3');pal(h,C6.saludo);p.append(h);C6.texto.forEach(t=>{const q=nodo('p');pal(q,t);p.append(q)});const f=nodo('p');pal(f,C6.firma);p.append(f);p.hidden=false;B.disabled=true;
+ if(!quieto)p.animate([{opacity:0,transform:'translateY(-60px) scale(.9)'},{opacity:1,transform:'none'}],{duration:800,easing:RES});p.scrollIntoView({behavior:quieto?'auto':'smooth',block:'center'})};
+/* doce uvas */
+{const D=$('.deseo5 b'),S=$('.deseo5 small'),pos=[[22,30],[47,26],[72,31],[12,47],[35,45],[59,45],[83,48],[24,62],[48,62],[71,63],[36,79],[60,79]];let van=0;
+ const limpia=()=>{van=0;S.textContent='Doce uvas';D.textContent='Toca la primera';$$('.uva5').forEach(u=>{u.classList.remove('fue');u.disabled=false;u.getAnimations().forEach(a=>a.cancel())})};
+ pos.forEach(([x,y],i)=>{const u=nodo('button',null,'uva5');u.style.cssText=`left:${x}%;top:${y}%`;u.setAttribute('aria-label','Uva '+(i+1));
+  u.onclick=()=>{if(u.disabled)return;u.disabled=true;const k=van++,r=u.getBoundingClientRect();corazones(6,r.left+r.width/2,r.top+r.height/2);
+   const cambia=()=>{S.textContent=`Deseo ${k+1} de 12`;D.textContent=RC.deseos[k]||'';if(!quieto)$('.deseo5').animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:480,easing:RES})};cambia();
+   if(quieto)u.classList.add('fue');else u.animate([{transform:'scale(1)'},{transform:'scale(1.22)',offset:.35},{transform:'scale(0)'}],{duration:380,easing:'ease-in'}).onfinish=()=>u.classList.add('fue');
+   if(van===12)setTimeout(()=>{S.textContent='Doce de doce';D.textContent=RC.final;cohetes();corazones(40,innerWidth/2,innerHeight*.45)},2600)};$('.racimo5').append(u)});
+ limpia();$('#otra').addEventListener('click',()=>{limpia();const p=$('.papel5');p.hidden=true;p.replaceChildren();$('.bote5').disabled=false;$$('.corcho5,.rollo5').forEach(e=>e.getAnimations().forEach(a=>a.cancel()))})}
+/* cohetes de fin de año: pocos puntos, seis segundos */
+const cohetes=()=>{if(quieto)return;const c=$('#cohetes5'),x=c.getContext('2d'),d=Math.min(devicePixelRatio||1,1.5),W=c.width=innerWidth*d,H=c.height=innerHeight*d;c.hidden=false;const P=[],cs=['#ffd35c','#ff5fa8','#fff3f6','#8fe0d2','#ff8f70'],t0=performance.now();let sig=0,ant=t0;
+ const f=n=>{const s=(n-t0)/1000,dt=Math.min(.04,(n-ant)/1000);ant=n;if(s>sig&&s<4.6){sig+=.42;const px=W*(.14+Math.random()*.72),py=H*(.14+Math.random()*.34),col=cs[Math.random()*5|0],N=CHICO?34:58;for(let i=0;i<N;i++){const a=i/N*6.283,v=(.72+Math.random()*.34)*Math.min(W,H)*.42;P.push({x:px,y:py,a:Math.cos(a)*v,b:Math.sin(a)*v,l:1,c:col})}}
+  x.clearRect(0,0,W,H);for(let i=P.length;i--;){const p=P[i];p.l-=dt*.72;if(p.l<=0){P.splice(i,1);continue}p.a*=1-dt*1.7;p.b=p.b*(1-dt*1.7)+H*.10*dt;const ox=p.x,oy=p.y;p.x+=p.a*dt;p.y+=p.b*dt;x.globalAlpha=p.l;x.strokeStyle=p.c;x.lineWidth=2.6*d;x.beginPath();x.moveTo(ox-p.a*.03,oy-p.b*.03);x.lineTo(p.x,p.y);x.stroke()}
+  if((P.length||s<4.6)&&en3('capitulos'))requestAnimationFrame(f);else c.hidden=true};requestAnimationFrame(f)};
+/* la línea de los capítulos y la profundidad avanzan con el dedo */
+{let pide=0;const R=$('.riel i'),L=$('.riel'),I=$('.hondo5 i'),B=$('.hondo5 b');const pon=()=>{pide=0;if(!en3('capitulos'))return;const r=L.getBoundingClientRect();R.style.transform=`scaleY(${Math.max(0,Math.min(1,(innerHeight*.62-r.top)/r.height))})`;
+  const k=Math.max(0,Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)));I.style.transform=`scaleY(${k})`;B.style.transform=`translateY(${k*innerHeight*.56-6}px)`;const a=k<.34?'2025':k<.72?'2026':'2027';if(B.textContent!==a)B.textContent=a};
+ addEventListener('scroll',()=>{if(!pide)pide=requestAnimationFrame(pon)},{passive:true})}
+
+/* ── Jardín ── */
+const petalos=(n,p,f,l,o=0,y0=0)=>Array.from({length:n},(_,i)=>`<path transform="rotate(${(o+i*360/n).toFixed(1)})" d="${p}" fill="${f}" stroke="${l}" stroke-width="1.6" stroke-linejoin="round"/>`).join('');
+const FL={
+ rosa:()=>rosa(0,0,38),cerezo:()=>flor(0,0,40),
+ loto:()=>petalos(3,'M0 6C-12-8-10-28 0-40 10-28 12-8 0 6Z','#f2a7c6','#b5477d',0).replace(/rotate\((\d+)\.0\)/g,(m,a)=>`rotate(${[0,-62,62][a/120]})`)+['-34','34','-86','86'].map((a,i)=>`<path transform="rotate(${a})" d="M0 6C-10-6-9-24 0-35 9-24 10-6 0 6Z" fill="${i<2?'#fbd0e1':'#e283ad'}" stroke="#b5477d" stroke-width="1.6"/>`).join('')+'<ellipse cy="4" rx="9" ry="5" fill="#f6c244"/>',
+ hibisco:()=>petalos(5,'M0 0C-20-8-25-30-11-39-5-42-3-38 0-38 3-38 5-42 11-39 25-30 20-8 0 0Z','#e6365c','#8c1230')+petalos(5,'M0-3C-5-9-4-17 0-21 4-17 5-9 0-3Z','#8c1230','#8c1230')+'<path d="M0 0C6-8 12-16 22-24" stroke="#ffd35c" stroke-width="4" fill="none" stroke-linecap="round"/><g fill="#ffe9a8"><circle cx="22" cy="-25" r="3.4"/><circle cx="17" cy="-25" r="2.6"/><circle cx="23" cy="-19" r="2.6"/></g>',
+ margarita:()=>petalos(13,'M0-6C-7-14-6-32 0-38 6-32 7-14 0-6Z','#fff','#c9a9b6')+'<circle r="11" fill="#f6c244" stroke="#b5811a" stroke-width="1.6"/>',
+ tulipan:()=>'<g stroke="#a3315c" stroke-width="1.8" stroke-linejoin="round" transform="translate(0 6)"><path d="M0-40C-10-30-14-14-12 8H12C14-14 10-30 0-40Z" fill="#f48bb0"/><path d="M-22-32C-30-10-26 16-4 24 2 10-2-16-22-32Z" fill="#ff9fc0"/><path d="M22-32C30-10 26 16 4 24-2 10 2-16 22-32Z" fill="#fbc0d4"/></g>',
+ girasol:()=>petalos(16,'M0-10C-7-18-6-34 0-41 6-34 7-18 0-10Z','#f7b92c','#a86a0c')+petalos(16,'M0-10C-5-16-5-28 0-34 5-28 5-16 0-10Z','#ffd35c','#a86a0c',11.25)+'<circle r="15" fill="#6b3a17" stroke="#3f200b" stroke-width="2"/><g fill="#a5652e"><circle r="2"/><circle cx="6" cy="3" r="2"/><circle cx="-6" cy="3" r="2"/><circle cy="-7" r="2"/><circle cx="6" cy="-4" r="2"/><circle cx="-6" cy="-4" r="2"/><circle cy="8" r="2"/></g>',
+ estrella:()=>'<path d="M-36 30C-8 22 16 4 26-20" stroke="#ffe9a8" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/><path d="M-26 36C2 30 24 14 32-6" stroke="#ffd35c" stroke-width="3" fill="none" stroke-linecap="round" opacity=".45"/><path transform="translate(14 -14) rotate(12)" d="M0-24 7-8 24-6 11 6 15 23 0 14-15 23-11 6-24-6-7-8Z" fill="#ffd35c" stroke="#a86a0c" stroke-width="2" stroke-linejoin="round"/>',
+ sol:()=>petalos(12,'M0-22 5-26 0-40-5-26Z','#ffb03a','#a8560c')+'<circle r="20" fill="#ffd35c" stroke="#a8560c" stroke-width="2"/><path d="M-8-2q3-5 6 0M2-2q3-5 6 0M-8 6q8 9 16 0" fill="none" stroke="#7a3a08" stroke-width="2.6" stroke-linecap="round"/>',
+ corazon:()=>'<use href="#cor" x="-38" y="-34" width="76" height="66" fill="#ff4f86"/><path d="M-22-14q3-8 11-8" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M26-38l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#ffe9a8"/>'};
+const dib5=(k)=>`<svg viewBox="-44 -44 88 88" aria-hidden="true">${(FL[k]||FL.rosa)()}</svg>`;
+$('[data-y=corona]').textContent=JD.corona;doble('[data-y=titulo]',JD.titulo);doble('[data-y=sueno]',JD.sueno);doble('[data-y=razones]',JD.razones);doble('[data-y=cantero]',JD.cantero);doble('[data-y=fotos]',JD.fotos);doble('[data-y=fin]',JD.fin);
+$('.flor5').innerHTML=FL.cerezo();$('[data-y=firma]').textContent=JD.firma;$('[data-y=finTexto]').textContent=JD.finTexto;JD.parrafos.forEach(t=>$('[data-y=parrafos]').append(nodo('p',t)));
+$('.ram5').innerHTML=['cerezo','rosa','hibisco'].map(dib5).join('');
+JD.tarjetas.forEach(([k,t,x],i)=>{const b=nodo('button',null,'llega');b.style.setProperty('--d',i%3*.08+'s');b.innerHTML=dib5(k);b.append(nodo('h3',t),nodo('span',x));b.onclick=()=>{const r=b.querySelector('svg').getBoundingClientRect();corazones(10,r.left+r.width/2,r.top+r.height/2)};$('.razon5').append(b)});
+{const H=$('.dice5 h3'),P=$('.dice5 span');H.textContent='Toca una flor';P.textContent='Cada una te dice algo.';
+ JD.flores.forEach(([k,n,t],i)=>{const b=nodo('button');b.style.cssText=`--k:${i};--t:${(2.8+i%3*.5).toFixed(1)}s`;b.setAttribute('aria-label',n);const al=[0,26,-4,30,8,34,-10][i];
+  b.innerHTML=`<svg viewBox="0 ${al-10} 100 ${272-al}" aria-hidden="true"><g class="tl5"><path d="M50 ${262}C${i%2?44:56} 210 ${i%2?57:43} 130 50 ${al+56}" fill="none" stroke="#4f8a4a" stroke-width="5" stroke-linecap="round"/><path d="M50 205C${i%2?28:72} 202 ${i%2?16:84} 184 ${i%2?14:86} 168 ${i%2?34:66} 168 46 184 50 205Z" fill="#5f9a56" stroke="#2f5327" stroke-width="2"/></g><g class="cb5"><g class="pu5" style="transform-box:fill-box;transform-origin:center"><g transform="translate(50 ${al+42}) scale(1.02)">${FL[k]()}</g></g></g></svg>`;
+  b.onclick=()=>{H.textContent=n;P.textContent=t;if(!quieto){b.querySelector('.pu5').animate([{transform:'scale(1)'},{transform:'scale(1.34) rotate(24deg)',offset:.4},{transform:'scale(1)'}],{duration:800,easing:'cubic-bezier(.22,1,.36,1)'});$('.dice5').animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:420,easing:RES})}const r=b.getBoundingClientRect();corazones(7,r.left+r.width/2,r.top+r.width/2)};$('.cantero5').append(b)});
+ new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){$('.cantero5').classList.add('ya');o.disconnect()}},{threshold:.35}).observe($('.cantero5'))}
+JD.palabras.forEach(([s,p],i)=>{const f=nodo('figure',null,'llega');f.style.setProperty('--d',i%2*.1+'s');f.append(pereza(s,p),nodo('figcaption',p));$('.fotos5').append(f)});
+/* pétalos: se dibujan una vez y después solo se mueven copias */
+const lluvia=(()=>{const c=$('#petalos5'),x=c.getContext('2d');let S,P,d,W,H,corre=0,ant=0;
+ const arma=()=>{d=Math.min(devicePixelRatio||1,1.5);S=[['#f7a8bd',0],['#e5738f',0],['#b04a68',3],['#d98aa0',5],['#fbd0da',0]].map(([f,b])=>{const k=document.createElement('canvas'),z=46*d;k.width=k.height=z;const g=k.getContext('2d');g.translate(z/2,z/2);g.scale(z/46,z/46);if(b){g.shadowColor=f;g.shadowBlur=b*3*d;g.globalAlpha=.55}g.fillStyle=f;g.beginPath();g.moveTo(0,13);g.bezierCurveTo(-13,4,-11,-11,-3,-14);g.quadraticCurveTo(0,-10,3,-14);g.bezierCurveTo(11,-11,13,4,0,13);g.fill();return k});
+  P=Array.from({length:CHICO?17:34},()=>({x:Math.random(),y:Math.random(),v:.030+Math.random()*.045,z:.35+Math.random()*.75,g:Math.random()*6.283,w:(Math.random()-.5)*1.4,f:Math.random()*6.283,s:Math.random()*5|0}))};
+ const mide=()=>{W=c.width=innerWidth*d;H=c.height=innerHeight*d};
+ const f=n=>{if(!corre)return;corre=requestAnimationFrame(f);if(document.hidden){ant=0;return}const dt=ant?Math.min(.05,(n-ant)/1000):0;ant=n;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);
+  for(const p of P){p.y+=p.v*dt;p.f+=dt;p.g+=p.w*dt;if(p.y>1.06){p.y=-.06;p.x=Math.random()}const k=p.z,a=p.g,sx=.35+.65*Math.abs(Math.sin(p.f*1.1)),px=(p.x+Math.sin(p.f*.7)*.03)*W;x.globalAlpha=.30+.5*Math.min(1,k);x.setTransform(Math.cos(a)*k*sx,Math.sin(a)*k*sx,-Math.sin(a)*k,Math.cos(a)*k,px,p.y*H);x.drawImage(S[p.s],-S[p.s].width/2,-S[p.s].height/2)}};
+ addEventListener('resize',()=>{if(corre)mide()});
+ return{entra:()=>{if(quieto||corre)return;if(!S)arma();mide();ant=0;corre=requestAnimationFrame(f)},sale:()=>{cancelAnimationFrame(corre);corre=0}}})();
+
+/* ── Galaxia: puntos de luz dibujados por la tarjeta gráfica ── */
+const cosmos=(()=>{const L=$('#cosmos5'),M=$('.mensaje5');let gl,pP,pQ,uP={},uQ={},nP=0,vao1,vao2,bq,listo=0,pidio=false,corre=0,ant=0,t=0,esc=1,lento=0,cuad=0,IT=[],MVP,dir=0;
+ let yaw=.5,pit=.34,dis=8,vy=0,vp=0,auto=1,ultT=-9;const dedos=new Map();let pin=0,pos=null,toco=0,turno=0;
+ const VP=`#version 300 es
+layout(location=0) in vec4 A;layout(location=1) in vec3 B;uniform mat4 M;uniform float t,px,ex,mx,gy,gp;out vec3 c;out float br;
+void main(){vec3 p;float s=B.x;
+ if(A.w<.5){float a=A.z+t*.16/(.55+A.x*.32);p=vec3(cos(a)*A.x,A.y,sin(a)*A.x)*ex;}
+ else if(A.w<1.5){float a=gy+.5*sin(t*.55),k=1.+.06*pow(max(0.,sin(t*2.9)),6.),u=gp*.8;vec3 h=vec3(A.x,A.y-.85,A.z)*k;h=vec3(h.x,h.y*cos(u)+h.z*sin(u),h.z*cos(u)-h.y*sin(u));p=vec3(h.x*cos(a)+h.z*sin(a),h.y+.85,h.z*cos(a)-h.x*sin(a))*(.2+.8*ex);}
+ else p=A.xyz;
+ gl_Position=M*vec4(p,1.);gl_PointSize=clamp(s*px/max(gl_Position.w,.05),1.1,mx);
+ float tw=.72+.28*sin(t*(1.+B.y*3.)+B.y*40.);
+ vec3 rosa=mix(vec3(1.,.50,.76),vec3(1.,.86,.94),B.z);c=A.w<.5?rosa*tw:A.w<1.5?vec3(1.,.13,.47)*(.75+.5*B.z):vec3(.86,.84,1.)*tw*.8;
+ br=A.w<.5?smoothstep(.0,.9,gl_Position.w)*.62:A.w<1.5?.85:.8;}`;
+ const FP=`#version 300 es
+precision mediump float;in vec3 c;in float br;out vec4 o;void main(){float d=length(gl_PointCoord-.5)*2.;float a=max(0.,1.-d);a=a*a*(1.+a*1.6)*br;o=vec4(c*a,a);}`;
+ const VQ=`#version 300 es
+layout(location=0) in vec2 p;layout(location=1) in vec3 uv;out vec3 u;void main(){gl_Position=vec4(p,0.,1.);u=uv;}`;
+ const FQ=`#version 300 es
+precision mediump float;in vec3 u;uniform sampler2D T;out vec4 o;void main(){o=texture(T,u.xy)*u.z;}`;
+ const prog=(v,f)=>{const p=gl.createProgram();for(const[k,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const x=gl.createShader(k);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));gl.attachShader(p,x)}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p};
+ const gau=()=>{let s=0;for(let i=0;i<4;i++)s+=Math.random();return(s-2)*.9};
+ const puntos=()=>{const N=CHICO?13500:24000,H=CHICO?1700:3600,E=CHICO?500:1000,d=new Float32Array((N+H+E)*7);let k=0;const pon=(...v)=>{d.set(v,k);k+=7};
+  for(let i=0;i<N;i++){const nu=i<N*.16,r=nu?.55+Math.random()**2*1.5:1+Math.random()**.82*6.2,br=i%4,g=gau()*(nu?3.2:.36/Math.sqrt(r)*1.35),a=nu?Math.random()*6.283:br*1.5708-r*.62+g;pon(r,gau()*(nu?.16:.07+.02*r),a,0,.018+Math.random()**5*.05,Math.random(),Math.random())}
+  for(let i=0;i<H;i++){const a=Math.random()*6.283,ad=i%3===0,q=ad?Math.sqrt(Math.random()):.94+Math.random()*.10,s=Math.sin(a);pon(16*s*s*s*.066*q,(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))*.066*q+.85,gau()*(ad?.16:.075),1,(ad?.022:.042)+Math.random()*(ad?.03:.05),Math.random(),Math.random())}
+  for(let i=0;i<E;i++){const a=Math.random()*6.283,y=Math.random()*2-1,q=Math.sqrt(1-y*y),R=26+Math.random()*14;pon(Math.cos(a)*q*R,y*R,Math.sin(a)*q*R,2,.10+Math.random()**4*.22,Math.random(),Math.random())}
+  nP=N+H+E;return d};
+ const imagen=s=>new Promise((si,no)=>{const i=new Image();i.onload=()=>si(i);i.onerror=no;i.src=s});
+ const guion=s=>new Promise((si,no)=>{const e=document.createElement('script');e.src=s;e.onload=si;e.onerror=no;document.head.append(e)});
+ const prepara=async()=>{if(pidio)return;pidio=true;try{gl=L.getContext('webgl2',{alpha:false,antialias:false,depth:false,powerPreference:'high-performance'});if(!gl)throw Error('sin WebGL2');
+   pP=prog(VP,FP);pQ=prog(VQ,FQ);for(const n of['M','t','px','ex','mx','gy','gp'])uP[n]=gl.getUniformLocation(pP,n);
+   vao1=gl.createVertexArray();gl.bindVertexArray(vao1);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,puntos(),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,4,gl.FLOAT,false,28,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.FLOAT,false,28,16);
+   vao2=gl.createVertexArray();gl.bindVertexArray(vao2);bq=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bq);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,20,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.FLOAT,false,20,8);
+   await guion('img/heroes.js').catch(()=>{});const HE=window.HEROES||{};await Promise.race([letras().then(()=>document.fonts.load('italic 600 60px Fraunces','Mi universo')),espera(2500)]).catch(()=>{});
+   const k=CHICO?.625:1,A=document.createElement('canvas');A.width=1600*k;A.height=1024*k;const x=A.getContext('2d');x.scale(k,k);const nom=Object.keys(HE);IT=[];
+   for(let i=0;i<nom.length;i++){const im=await imagen(HE[nom[i]]);x.drawImage(im,i*400+8,6,384,284);IT.push({u:[i*400,0,400,296],h:1.02,he:nom[i]},{u:[i*400,0,400,296],h:.8,he:nom[i]})}
+   x.font='italic 600 54px Fraunces,Georgia,serif';x.textBaseline='middle';x.textAlign='center';GX.frases.slice(0,18).forEach((f,i)=>{const c=i%3*533,y=300+(i/3|0)*116,co=['#ff9ccb','#b9b4ff','#ffe08a'][i%3],an=Math.min(510,x.measureText(f).width);x.shadowColor=co;x.shadowBlur=16*k;x.fillStyle=co;x.fillText(f,c+266,y+58,510);x.shadowBlur=0;x.fillText(f,c+266,y+58,510);const w=an+36;IT.push({u:[c+266-w/2,y+8,w,100],h:.34,fr:i})});
+   const nH=nom.length*2;IT.forEach((o,i)=>{const H=o.he!==undefined;o.a=H?i*6.283/Math.max(1,nH)*3+.4:i*2.4;o.r=H?2.5+(i%4)*.95+(i>=nH/2?.5:0):1.9+(i*1.37%4.6);o.y=H?.34+(i%3)*.2:(i%2?.55:-.34)+(i%3)*.16;o.w=.16/(.55+o.r*.32);o.f=i*1.7;if(CHICO&&H){o.r*=.74;o.w=.16/(.55+o.r*.32)}});
+   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,A);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+   gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);listo=1;mide()}catch(e){console.warn('galaxia quieta:',e.message);$('#galaxia').classList.add('quieto')}};
+ const mide=()=>{const d=Math.min(devicePixelRatio||1,CHICO?2:1.5)*esc,w=Math.round(L.clientWidth*d)||1,h=Math.round(L.clientHeight*d)||1;if(L.width!==w||L.height!==h){L.width=w;L.height=h}};
+ const camara=()=>{const as=L.width/L.height,F=1/Math.tan(.46),D=dis*(as<1?1.25:1),cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit),n=.05,f=90,ty=.28;
+  /* vista * proyección, por columnas */
+  const R=[cy,-sy*sp,sy*cp, 0,cp,sp, -sy,-cy*sp,cy*cp],tr=[-(R[3]*ty),-(R[4]*ty),-(R[5]*ty)-D],a=F/as,A=(f+n)/(n-f),B=2*f*n/(n-f);
+  return new Float32Array([R[0]*a,R[1]*F,R[2]*A,-R[2],R[3]*a,R[4]*F,R[5]*A,-R[5],R[6]*a,R[7]*F,R[8]*A,-R[8],tr[0]*a,tr[1]*F,tr[2]*A+B,-tr[2]])};
+ const proy=(x,y,z)=>{const m=MVP;return[m[0]*x+m[4]*y+m[8]*z+m[12],m[1]*x+m[5]*y+m[9]*z+m[13],0,m[3]*x+m[7]*y+m[11]*z+m[15]]};
+ const pinta5=()=>{MVP=camara();const ex=quieto?1:1-Math.pow(2,-7*Math.min(1,t/2.4)),F=1/Math.tan(.46),as=L.width/L.height;gl.viewport(0,0,L.width,L.height);gl.clearColor(.016,.004,.04,1);gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.useProgram(pP);gl.bindVertexArray(vao1);gl.uniformMatrix4fv(uP.M,false,MVP);gl.uniform1f(uP.t,t);gl.uniform1f(uP.px,L.height*F*(as<1?.9:1));gl.uniform1f(uP.ex,ex);gl.uniform1f(uP.gy,yaw);gl.uniform1f(uP.gp,pit);gl.uniform1f(uP.mx,(CHICO?15:26)*Math.min(devicePixelRatio||1,2)*esc);gl.blendFunc(gl.ONE,gl.ONE);gl.drawArrays(gl.POINTS,0,nP);
+  const vis=[];for(const o of IT){const a=o.a+t*o.w,y=o.y+Math.sin(t*.9+o.f)*.07,c=proy(Math.cos(a)*o.r*ex,y,Math.sin(a)*o.r*ex);o.s=null;if(c[3]<.7)continue;const h=o.h*F/c[3]*(as<1?.86:1),w=h*o.u[2]/o.u[3]/as,X=c[0]/c[3],Y=c[1]/c[3];if(Math.abs(X)>1+w||Math.abs(Y)>1+h)continue;o.s=[X,Y,w/2,h/2,c[3]];vis.push(o)}
+  vis.sort((a,b)=>b.s[4]-a.s[4]);const V=new Float32Array(vis.length*30);let k=0;for(const o of vis){const[X,Y,w,h,z]=o.s,[u,v,uw,uh]=o.u,al=Math.min(1,(z-.7)/1.1)*Math.min(1,t/2)*Math.min(1,Math.max(.28,1.75-z*.11)),q=[[X-w,Y-h,u/1600,(v+uh)/1024],[X+w,Y-h,(u+uw)/1600,(v+uh)/1024],[X+w,Y+h,(u+uw)/1600,v/1024],[X-w,Y+h,u/1600,v/1024]];for(const i of[0,1,2,0,2,3]){V.set([...q[i],al],k);k+=5}}
+  if(k){gl.useProgram(pQ);gl.bindVertexArray(vao2);gl.bindBuffer(gl.ARRAY_BUFFER,bq);gl.bufferData(gl.ARRAY_BUFFER,V,gl.DYNAMIC_DRAW);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.drawArrays(gl.TRIANGLES,0,k/5)}};
+ const paso=n=>{if(!corre)return;corre=requestAnimationFrame(paso);if(!listo||document.hidden){ant=0;return}const dt=ant?n-ant:16;ant=n;const s=Math.min(dt,200)/1000;t+=M.hidden?s:s*.4;
+  if(!dedos.size){yaw+=vy*s;pit+=vp*s;const fr=Math.pow(.06,s);vy*=fr;vp*=fr;auto=Math.min(1,Math.max(0,(t-ultT-2.5)/2.5));yaw+=.13*auto*s;pit+=((.36+.30*Math.sin(t*.19-.6))-pit)*auto*s*.35}
+  pit=Math.max(-.12,Math.min(1.25,pit));
+  if(++cuad>20){lento=Math.max(0,lento+(dt>90?4:dt>24?1:-.5));if(lento>16){lento=0;if(esc>.42){esc*=.8;mide()}else if(nP>9000)nP=Math.round(nP*.6)}}
+  if(quieto&&cuad>2&&!dedos.size)return;pinta5()};
+ /* dedos: girar, acercar y tocar */
+ L.addEventListener('pointerdown',e=>{L.setPointerCapture(e.pointerId);dedos.set(e.pointerId,[e.clientX,e.clientY]);pos=[e.clientX,e.clientY,performance.now()];toco=dedos.size===1?1:0;$('.guia5').classList.add('va');vy=vp=0;ultT=t;pin=0});
+ L.addEventListener('pointermove',e=>{const p=dedos.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];dedos.set(e.pointerId,[e.clientX,e.clientY]);ultT=t;
+  if(dedos.size===1){if(pos&&Math.hypot(e.clientX-pos[0],e.clientY-pos[1])>9)toco=0;const k=3.4/Math.min(innerWidth,innerHeight);yaw-=dx*k;pit+=dy*k*.8;const dtm=Math.max(8,performance.now()-dir);dir=performance.now();vy=vy*.6-dx*k/dtm*1000*.4;vp=vp*.6+dy*k*.8/dtm*1000*.4}
+  else if(dedos.size===2){const[a,b]=[...dedos.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pin)dis=Math.max(3.2,Math.min(15,dis*pin/d));pin=d;toco=0}});
+ const suelta=e=>{if(!dedos.delete(e.pointerId))return;pin=0;if(performance.now()-dir>90)vy=vp=0;if(e.type==='pointerup'&&toco&&performance.now()-pos[2]<450)toca(e.clientX,e.clientY)};L.addEventListener('pointerup',suelta);L.addEventListener('pointercancel',suelta);
+ L.addEventListener('wheel',e=>{e.preventDefault();dis=Math.max(3.2,Math.min(15,dis*Math.exp(Math.max(-60,Math.min(60,e.deltaY))*.0016)));ultT=t},{passive:false});
+ const toca=(cx,cy)=>{if(!MVP)return;$('.guia5').classList.add('va');const r=L.getBoundingClientRect(),X=(cx-r.left)/r.width*2-1,Y=1-(cy-r.top)/r.height*2;let m=null;for(const o of IT)if(o.s&&Math.abs(X-o.s[0])<o.s[2]+.03&&Math.abs(Y-o.s[1])<o.s[3]+.04&&(!m||o.s[4]<m.s[4]))m=o;
+  const c=proy(0,.85,0),hx=c[0]/c[3],hy=c[1]/c[3],hr=1.25/Math.tan(.46)/c[3];corazones(m||Math.hypot((X-hx)*r.width/r.height,Y-hy)<hr?10:4,cx,cy);
+  if(m?.he)return abre(m.he);if(Math.hypot((X-hx)*r.width/r.height,Y-hy)<hr)return abre('corazon');if(m){const l=['corazon',...Object.keys(GX.mensajes).filter(k=>k!=='corazon')];abre(l[turno++%l.length])}};
+ const abre=k=>{const[h,...tx]=GX.mensajes[k]||GX.mensajes.corazon,d=nodo('div'),b=nodo('button');b.setAttribute('aria-label','Cerrar');b.innerHTML='<svg viewBox="0 0 24 24" class="trazo"><path d="M5 5 19 19M19 5 5 19"/></svg>';const im=(window.HEROES||{})[k];d.append(b);if(im){const i=new Image();i.src=im;i.alt='';d.append(i)}d.append(nodo('h3',h));tx.forEach(x=>d.append(nodo('p',x)));d.append(nodo('p',GX.firma));M.replaceChildren(d);M.hidden=false;
+  const cierra=()=>{M.hidden=true;removeEventListener('keydown',tec);ultT=t},tec=e=>{if(e.key==='Escape')cierra()};addEventListener('keydown',tec);b.onclick=cierra;M.onclick=e=>{if(e.target===M)cierra()};b.focus({preventScroll:true,focusVisible:false});if(!quieto){M.animate([{opacity:0},{opacity:1}],{duration:220});d.animate([{transform:'scale(.86) translateY(20px)'},{transform:'none'}],{duration:460,easing:RES})}};
+ addEventListener('resize',()=>{if(listo){mide();if(!corre)return}});L.addEventListener('webglcontextlost',e=>{e.preventDefault();listo=0;$('#galaxia').classList.add('quieto')});
+ return{prepara,entra:()=>{prepara();M.hidden=true;t=0;ant=0;cuad=0;lento=0;yaw=.5;pit=.30;dis=8;vy=vp=0;ultT=-9;$('.guia5').classList.remove('va');setTimeout(()=>$('.guia5').classList.add('va'),9000);if(listo)mide();if(!corre)corre=requestAnimationFrame(paso)},sale:()=>{cancelAnimationFrame(corre);corre=0;M.hidden=true},_v:(T,y,p,d)=>{t=T;yaw=y;pit=p;dis=d;mide();pinta5()},abre,get estado(){return{listo,esc,nP,t}}}})();
+
+
+/* qué se prende y qué se apaga en cada pantalla */
+const TONO={capitulos:'#8d1750',jardin:'#13060f',galaxia:'#04010a',tunel:'#0b0207'};
+new MutationObserver(m=>{for(const e of m){const on=e.target.classList.contains('on'),id=e.target.id;if(on)document.body.style.backgroundColor=TONO[id]||'';
+ if(id==='jardin')on?lluvia.entra():lluvia.sale();if(id==='galaxia')on?cosmos.entra():cosmos.sale();if(id==='capitulos'&&on)dispatchEvent(new Event('scroll'))}}).observe($('main'),{subtree:true,attributeFilter:['class']});
+/* letras de las escenas nuevas: se piden con tiempo, no al abrir */
+let pidio6;const letras=()=>pidio6||=new Promise(si=>{const l=document.createElement('link');l.rel='stylesheet';l.onload=l.onerror=si;l.href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Jost:wght@300;400&family=Outfit:wght@400;600&display=swap';document.head.append(l)});
+const llega3=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ya');llega3.unobserve(e.target)}}),{threshold:.12});
+$$('.llega').forEach(e=>llega3.observe(e));
+
+/* carga por partes: cada escena se prepara cuando ella está en la anterior */
+const listo3=id=>$$('#'+id+' img[loading=lazy]').forEach(i=>i.loading='eager');
+const sigue3={correo:()=>$$('#historia .portada img,#historia .tarjeta3 img').forEach(i=>i.loading='eager'),historia:()=>{listo3('historia');portadas();setTimeout(()=>{listo3('papeles');new Image().src='img/'+CHICO+'hojas.webp'},2500)},papeles:()=>{trae();listo3('tornamesa');audio.preload='auto';clip3.preload='auto'},tornamesa:()=>{listo3('cierre');setTimeout(tunel3.prepara,900);letra3.preload='auto'},tunel:()=>{letras();trae();setTimeout(()=>listo3('capitulos'),1500)},cierre:()=>{letras();listo3('capitulos')},capitulos:()=>listo3('jardin'),jardin:()=>cosmos.prepara(),regalos:()=>listo3('carta')};
+new MutationObserver(m=>m.forEach(x=>{const e=x.target;if(e.classList.contains('on')&&sigue3[e.id])setTimeout(sigue3[e.id],900)})).observe($('main'),{subtree:true,attributeFilter:['class']});
+
+/* ── Intro: tulipanes (video ya renderizado, 60 cuadros por segundo) ─ */
+const intro=()=>{if(quieto||!A.introFlores)return;const c=$('#intro'),v=c.firstElementChild;c.getAnimations({subtree:true}).forEach(a=>a.cancel());c.hidden=false;c.classList.remove('va');let fuera=false,plan;const vert=innerHeight>innerWidth;
+ const salir=()=>{if(fuera)return;fuera=true;clearTimeout(plan);c.classList.add('va');setTimeout(sigue3.correo,700);v.animate([{transform:'scale(1)'},{transform:'scale(1.16)'}],{duration:760,easing:'cubic-bezier(.3,0,.3,1)',fill:'both'});
+  $('.buzon').animate([{opacity:0,transform:'translate3d(0,46px,0) scale(.94)'},{opacity:1,transform:'none'}],{duration:1000,delay:260,easing:RES,fill:'backwards'});
+  c.animate([{opacity:1},{opacity:0}],{duration:620,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'}).finished.then(()=>{c.hidden=true;v.pause();v.removeAttribute('src');v.load()}).catch(()=>{})};
+ c.onclick=salir;v.muted=true;v.src=vert?'videos/tulipanes_v.mp4':'videos/tulipanes.mp4';
+ const mira=()=>{if(fuera)return;if(v.currentTime>=2.74||v.ended)return salir();requestAnimationFrame(mira)};
+ plan=setTimeout(salir,6000);/* si el iPhone está en modo de bajo consumo no deja correr el video: entran los tulipanes en foto */
+ const foto3=()=>{if(fuera||c.querySelector('img'))return;const i=new Image();i.alt='';i.src=vert?'img/tulipanes_v.webp':'img/tulipanes.webp';i.decode().then(()=>{if(fuera)return;clearTimeout(plan);c.classList.add('va');c.append(i);i.animate([{opacity:0,transform:'scale(1.12)'},{opacity:1,transform:'none'}],{duration:1100,easing:RES});setTimeout(()=>{salir();setTimeout(()=>i.remove(),900)},1700)}).catch(salir)};
+ v.onerror=foto3;v.onplaying=()=>c.classList.add('va');v.play().then(()=>{clearTimeout(plan);plan=setTimeout(salir,5200);mira()}).catch(foto3)};
+if(quieto||!A.introFlores)setTimeout(sigue3.correo,500);
+intro();
+
+pinta();listas();
+}
+</script>
+</body>
+</html>
